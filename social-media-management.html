@@ -86,7 +86,13 @@
             position: relative;
         }
 
+        /* SERVICES DROPDOWN FIX */
+
         body.social-page .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
             background: #FFFFFF !important;
             border: 1px solid #D8E8EF !important;
             box-shadow: 0 12px 30px rgba(16,45,79,.15);
@@ -94,6 +100,12 @@
             min-width: 220px;
             padding: 10px 0;
             z-index: 1000;
+        }
+
+        @media (min-width: 769px) {
+            body.social-page .dropdown:hover .dropdown-content {
+                display: block;
+            }
         }
 
         body.social-page .navbar .nav-links .dropdown .dropdown-content a {
@@ -656,11 +668,17 @@
                 padding: 13px 0;
             }
 
+            /* MOBILE SERVICES DROPDOWN FIX */
+
             body.social-page .navbar .dropdown-content {
                 position: static;
-                display: block;
+                display: none !important;
                 box-shadow: none;
                 margin: 0 0 8px 12px;
+            }
+
+            body.social-page .navbar .dropdown.open > .dropdown-content {
+                display: block !important;
             }
 
             body.social-page .navbar .nav-links .dropdown .dropdown-content a {
@@ -736,7 +754,7 @@
             <a href="about.html">About</a>
 
             <div class="dropdown">
-                <a href="#">Services ▾</a>
+                <a href="#" class="services-toggle">Services ▾</a>
                 <div class="dropdown-content">
                     <a href="wix-website-design.html">Wix Website Design</a>
                     <a href="flutter-app-development.html">Flutter App Development</a>
@@ -1089,6 +1107,42 @@
     </script>
 
     <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const dropdown = document.querySelector(
+                "body.social-page .navbar .dropdown"
+            );
+
+            const servicesToggle = document.querySelector(
+                "body.social-page .navbar .services-toggle"
+            );
+
+            if (dropdown && servicesToggle) {
+
+                servicesToggle.addEventListener("click", function (event) {
+
+                    if (window.innerWidth <= 768) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        dropdown.classList.toggle("open");
+                    }
+
+                });
+
+                document.addEventListener("click", function (event) {
+
+                    if (!dropdown.contains(event.target)) {
+                        dropdown.classList.remove("open");
+                    }
+
+                });
+
+            }
+
+        });
+    </script>
 
 </body>
 </html>
