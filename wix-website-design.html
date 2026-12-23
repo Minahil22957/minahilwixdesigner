@@ -28,6 +28,8 @@ body.wix-page .navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: relative;
+    z-index: 1000;
 }
 
 body.wix-page .navbar .logo,
@@ -79,11 +81,13 @@ body.wix-page .navbar .nav-links a:hover {
 }
 
 body.wix-page .menu-toggle {
+    display: none;
     color: #FFFFFF !important;
     background: transparent;
     border: none;
-    font-size: 27px;
+    font-size: 30px;
     cursor: pointer;
+    padding: 5px;
 }
 
 body.wix-page .dropdown {
@@ -91,6 +95,10 @@ body.wix-page .dropdown {
 }
 
 body.wix-page .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
     background: #FFFFFF !important;
     border: 1px solid #D8E8EF !important;
     box-shadow: 0 12px 30px rgba(16,45,79,.15);
@@ -100,7 +108,11 @@ body.wix-page .dropdown-content {
     z-index: 1000;
 }
 
-/* DROPDOWN TEXT COLOR FIX */
+body.wix-page .dropdown:hover .dropdown-content,
+body.wix-page .dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
 body.wix-page .navbar .nav-links .dropdown .dropdown-content a {
     display: block !important;
     padding: 12px 18px !important;
@@ -566,7 +578,7 @@ body.wix-page .footer p {
     color: #EAF5F8 !important;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 @media (max-width: 850px) {
     .wix-intro,
     .wix-benefits {
@@ -582,26 +594,92 @@ body.wix-page .footer p {
     }
 }
 
+/* MOBILE NAVIGATION */
 @media (max-width: 820px) {
-    body.wix-page .navbar .nav-links {
-        background: #102D4F !important;
+    body.wix-page .navbar {
+        position: relative !important;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 76px;
     }
 
-    body.wix-page .navbar .nav-links a {
+    body.wix-page .menu-toggle {
+        display: block !important;
+        margin-left: auto;
+        position: relative;
+        z-index: 1002;
+    }
+
+    body.wix-page .navbar .nav-links {
+        display: none !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 15px 7% 22px !important;
+        background: #102D4F !important;
+        border-top: 1px solid rgba(255,255,255,.12);
+        box-shadow: 0 12px 22px rgba(16,45,79,.15);
+        z-index: 1001;
+    }
+
+    body.wix-page .navbar .nav-links.active {
+        display: flex !important;
+    }
+
+    body.wix-page .navbar .nav-links > a {
+        display: block;
+        width: 100%;
+        padding: 13px 0;
         color: #FFFFFF !important;
     }
 
-    body.wix-page .navbar .nav-links .dropdown .dropdown-content a {
-        color: #102D4F !important;
-        background: #FFFFFF !important;
+    body.wix-page .navbar .dropdown {
+        width: 100%;
     }
 
-    body.wix-page .navbar .nav-links .dropdown .dropdown-content a:hover {
+    body.wix-page .navbar .dropdown > a {
+        display: block;
+        padding: 13px 0;
+        color: #FFFFFF !important;
+    }
+
+    body.wix-page .navbar .dropdown-content {
+        display: none !important;
+        position: static !important;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        margin: 5px 0 10px;
+        padding: 6px 0;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        border-radius: 10px;
+    }
+
+    body.wix-page .navbar .dropdown.open .dropdown-content {
+        display: block !important;
+    }
+
+    body.wix-page .navbar .dropdown-content a {
+        color: #102D4F !important;
+        background: #FFFFFF !important;
+        padding: 12px 16px !important;
+    }
+
+    body.wix-page .navbar .dropdown-content a:hover {
         color: #119AB5 !important;
         background: #EAF5F8 !important;
     }
 }
 
+/* SMALL MOBILE */
 @media (max-width: 600px) {
     body.wix-page .navbar .logo img,
     body.wix-page .footer .logo img {
@@ -655,12 +733,14 @@ body.wix-page .footer p {
         <span class="brand-name">minahilwixdesigner</span>
     </a>
 
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
     <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
 
         <div class="dropdown">
-            <a href="#">Services ▾</a>
+            <a href="#" class="dropdown-toggle" aria-expanded="false">Services ▾</a>
             <div class="dropdown-content">
                 <a href="wix-website-design.html">Wix Website Design</a>
                 <a href="flutter-app-development.html">Flutter App Development</a>
@@ -671,8 +751,6 @@ body.wix-page .footer p {
         <a href="portfolio.html">My Work</a>
         <a href="contact.html">Let's Connect</a>
     </nav>
-
-    <button class="menu-toggle" aria-label="Open navigation menu">☰</button>
 </header>
 
 <main>
@@ -915,13 +993,94 @@ body.wix-page .footer p {
 </footer>
 
 <script>
-const yearElement = document.getElementById("year");
-if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-}
-</script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuToggle = document.querySelector(".wix-page .menu-toggle");
+    const navLinks = document.querySelector(".wix-page .nav-links");
+    const dropdown = document.querySelector(".wix-page .dropdown");
+    const dropdownToggle = document.querySelector(".wix-page .dropdown-toggle");
 
-<script src="js/script.js"></script>
+    function closeMenu() {
+        if (!menuToggle || !navLinks) return;
+
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        if (dropdown) dropdown.classList.remove("open");
+        if (dropdownToggle) dropdownToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+    }
+
+    if (dropdownToggle && dropdown) {
+        dropdownToggle.addEventListener("click", function (event) {
+            if (window.innerWidth <= 820) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const isOpen = dropdown.classList.toggle("open");
+                dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    if (navLinks) {
+        navLinks.querySelectorAll("a:not(.dropdown-toggle)").forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+    }
+
+    window.addEventListener("scroll", function () {
+        if (window.innerWidth <= 820) {
+            closeMenu();
+        }
+    }, { passive: true });
+
+    document.addEventListener("click", function (event) {
+        if (
+            navLinks &&
+            menuToggle &&
+            !navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 820) {
+            closeMenu();
+        }
+    });
+
+    const yearElement = document.getElementById("year");
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+    const faqItems = document.querySelectorAll(".wix-faq details");
+    faqItems.forEach(function (item) {
+        item.addEventListener("toggle", function () {
+            if (item.open) {
+                faqItems.forEach(function (otherItem) {
+                    if (otherItem !== item) otherItem.open = false;
+                });
+            }
+        });
+    });
+});
+</script>
 
 </body>
 </html>
