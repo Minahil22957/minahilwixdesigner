@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work | minahilwixdesigner</title>
+  <meta name="description" content="Explore website design, mobile app concepts, and social media design projects by minahilwixdesigner.">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* LOGO SIZE - PORTFOLIO PAGE ONLY */
+
+    body.portfolio-page .navbar .logo {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 13px !important;
+      flex-shrink: 0 !important;
+    }
+
+    body.portfolio-page .navbar .logo img {
+      width: 65px !important;
+      height: 65px !important;
+      min-width: 65px !important;
+      max-width: 65px !important;
+      object-fit: cover !important;
+      border-radius: 50% !important;
+      display: block !important;
+    }
+
+    body.portfolio-page .navbar .logo .brand-name {
+      font-family: "Playfair Display", serif !important;
+      font-size: 23px !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+      color: #344E41 !important;
+    }
+
+    body.portfolio-page .footer .logo img {
+      width: 65px !important;
+      height: 65px !important;
+      min-width: 65px !important;
+      max-width: 65px !important;
+      object-fit: cover !important;
+      border-radius: 50% !important;
+    }
+
+    body.portfolio-page .footer .logo .brand-name {
+      color: #FFFFFF !important;
+      font-size: 22px !important;
+    }
+
+    @media (max-width: 600px) {
+      body.portfolio-page .navbar .logo img,
+      body.portfolio-page .footer .logo img {
+        width: 45px !important;
+        height: 45px !important;
+        min-width: 45px !important;
+        max-width: 45px !important;
+      }
+
+      body.portfolio-page .navbar .logo .brand-name,
+      body.portfolio-page .footer .logo .brand-name {
+        font-size: 16px !important;
+      }
+    }
+
+    /* PORTFOLIO DESIGN */
+
+    .portfolio-page {
+      background: #F0EEE5;
+    }
+
+    .portfolio-page .portfolio-hero {
+      padding: 100px 8%;
+      background: #E8EDE5;
+      text-align: center;
+    }
+
+    .portfolio-page .portfolio-hero h1 {
+      max-width: 850px;
+      margin: 15px auto 20px;
+      color: #173F46;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.15;
+    }
+
+    .portfolio-page .portfolio-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #637771;
+    }
+
+    .portfolio-page .portfolio-content {
+      padding: 85px 8%;
+      background: #FFFFFF;
+    }
+
+    .portfolio-page .portfolio-heading {
+      max-width: 1150px;
+      margin: 0 auto 40px;
+    }
+
+    .portfolio-page .portfolio-heading h2 {
+      color: #173F46;
+      font-size: clamp(32px, 4vw, 45px);
+      margin: 10px 0;
+    }
+
+    .portfolio-page .portfolio-heading p {
+      color: #637771;
+      font-size: 14px;
+    }
+
+    .portfolio-page .portfolio-grid {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .portfolio-page .project-card {
+      background: #F0EEE5;
+      overflow: hidden;
+      border: 1px solid #D5DED8;
+      transition: .3s ease;
+    }
+
+    .portfolio-page .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(23,63,70,.12);
+    }
+
+    .portfolio-page .project-image {
+      height: 290px;
+      overflow: hidden;
+      background: #E8EDE5;
+    }
+
+    .portfolio-page .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .4s ease;
+    }
+
+    .portfolio-page .project-card:hover .project-image img {
+      transform: scale(1.04);
+    }
+
+    .portfolio-page .project-info {
+      padding: 25px;
+    }
+
+    .portfolio-page .project-category {
+      color: #246B62;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .portfolio-page .project-info h3 {
+      color: #173F46;
+      font-size: 25px;
+      margin: 10px 0;
+    }
+
+    .portfolio-page .project-info p {
+      color: #637771;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .portfolio-page .concept-label {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 7px 12px;
+      background: #E8EDE5;
+      color: #246B62;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .portfolio-page .portfolio-note {
+      max-width: 1150px;
+      margin: 35px auto 0;
+      color: #637771;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .portfolio-page .portfolio-cta {
+      padding: 85px 8%;
+      background: #173F46;
+      text-align: center;
+    }
+
+    .portfolio-page .portfolio-cta h2 {
+      max-width: 750px;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: clamp(34px, 4vw, 48px);
+    }
+
+    .portfolio-page .portfolio-cta p {
+      color: rgba(255,255,255,.75);
+      margin-bottom: 25px;
+    }
+
+    .portfolio-page .portfolio-cta a {
+      display: inline-block;
+      padding: 14px 27px;
+      background: #D6B65C;
+      color: #173F46;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 700px) {
+      .portfolio-page .portfolio-hero,
+      .portfolio-page .portfolio-content,
+      .portfolio-page .portfolio-cta {
+        padding: 65px 6%;
+      }
+
+      .portfolio-page .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-page .project-image {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body class="portfolio-page">
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/minahil-logo.png" alt="minahilwixdesigner logo">
+      <span class="brand-name">minahilwixdesigner</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+
+      <div class="dropdown">
+        <a href="index.html#services">Services</a>
+        <div class="dropdown-menu">
+          <a href="wix-website-design.html">Wix Website Design</a>
+          <a href="flutter-app-development.html">Flutter App Development</a>
+          <a href="social-media-management.html">Social Media Management</a>
+        </div>
+      </div>
+
+      <a href="portfolio.html">My Work</a>
+      <a href="contact.html">Let's Connect</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="portfolio-hero">
+      <span class="eyebrow">MY CREATIVE WORK</span>
+      <h1>Designs That Bring Digital Ideas to Life</h1>
+      <p>
+        Explore creative website, mobile app, and social media
+        design concepts created for nutrition and wellness brands.
+      </p>
+    </section>
+
+    <section class="portfolio-content">
+
+      <div class="portfolio-heading">
+        <span class="eyebrow">SELECTED PROJECTS</span>
+        <h2>My Work & Creative Concepts</h2>
+        <p>
+          A collection of digital design directions across
+          different wellness-focused services.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
+              alt="Healthy food and nutrition website design concept"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Wix Website Design</span>
+            <h3>Nutritionist Website Concept</h3>
+            <p>
+              A clean and welcoming website direction for a
+              nutrition professional, with an emphasis on
+              services, brand identity, and user experience.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85"
+              alt="Healthy food mobile app concept"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Flutter App Development</span>
+            <h3>Wellness Mobile App Concept</h3>
+            <p>
+              A mobile app concept for a wellness business,
+              focused on a simple interface and convenient
+              digital interactions.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=1000&q=85"
+              alt="Fresh healthy ingredients for a wellness brand"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Social Media Design</span>
+            <h3>Wellness Social Media Identity</h3>
+            <p>
+              A cohesive social media visual direction for
+              nutrition and wellness content, using a clean
+              and consistent brand style.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=85"
+              alt="Fresh vegetables and nutritious ingredients"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Digital Brand Experience</span>
+            <h3>Healthy Living Brand Concept</h3>
+            <p>
+              A creative digital direction combining visual
+              consistency, wellness-focused messaging, and
+              a professional online presence.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="portfolio-note">
+        Note: The projects displayed here are illustrative concept
+        projects created to demonstrate possible design directions.
+        They are not presented as completed client engagements.
+      </p>
+
+    </section>
+
+    <section class="portfolio-cta">
+      <h2>Have a Project in Mind?</h2>
+      <p>Let's create a digital experience that reflects your brand.</p>
+      <a href="contact.html">Start a Conversation</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+
+      <div>
+        <a href="index.html" class="logo">
+          <img src="images/minahil-logo.png" alt="minahilwixdesigner logo">
+          <span class="brand-name">minahilwixdesigner</span>
+        </a>
+        <p>
+          Creative digital solutions for nutrition and wellness brands.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">My Work</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>My Services</h3>
+        <a href="wix-website-design.html">Wix Website Design</a>
+        <a href="flutter-app-development.html">Flutter App Development</a>
+        <a href="social-media-management.html">Social Media Management</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 minahilwixdesigner. All rights reserved.</p>
+      <p>Designed with creativity and purpose.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>

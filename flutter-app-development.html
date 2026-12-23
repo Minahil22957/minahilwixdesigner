@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flutter App Development | minahilwixdesigner</title>
+    <meta name="description" content="Flutter mobile app development for nutritionists, dietitians and wellness businesses.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body.flutter-page {
+            background: #102F2B;
+            color: #F5F1E8;
+        }
+
+        /* NAVBAR */
+
+        body.flutter-page .navbar {
+            background: #102F2B !important;
+            border-bottom: 1px solid rgba(214,182,92,0.25);
+            padding: 15px 6%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        body.flutter-page .navbar .logo {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 13px !important;
+            flex-shrink: 0 !important;
+            text-decoration: none;
+        }
+
+        body.flutter-page .navbar .logo img,
+        body.flutter-page .footer .logo img {
+            width: 65px !important;
+            height: 65px !important;
+            min-width: 65px !important;
+            max-width: 65px !important;
+            object-fit: cover !important;
+            border-radius: 50% !important;
+            display: block !important;
+        }
+
+        body.flutter-page .navbar .logo .brand-name {
+            font-family: "Playfair Display", serif !important;
+            font-size: 23px !important;
+            font-weight: 700 !important;
+            white-space: nowrap !important;
+            color: #F5F1E8 !important;
+        }
+
+        body.flutter-page .navbar .nav-links a {
+            color: #F5F1E8 !important;
+        }
+
+        body.flutter-page .navbar .nav-links a:hover {
+            color: #D6B65C !important;
+        }
+
+        body.flutter-page .dropdown-content {
+            background: #173F38 !important;
+            border: 1px solid rgba(214,182,92,0.3);
+        }
+
+        body.flutter-page .dropdown-content a {
+            color: #F5F1E8 !important;
+        }
+
+        body.flutter-page .dropdown-content a:hover {
+            background: #315B4C !important;
+        }
+
+        /* HAMBURGER BUTTON */
+
+        body.flutter-page .menu-toggle {
+            display: none;
+            background: transparent;
+            color: #F5F1E8;
+            border: 1px solid rgba(214,182,92,0.5);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 26px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* HERO */
+
+        .flutter-hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            padding: 105px 8%;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(117,185,168,0.2), transparent 30%),
+                linear-gradient(120deg, #102F2B, #173F46 65%, #244D43);
+        }
+
+        .flutter-hero-content {
+            max-width: 790px;
+        }
+
+        .flutter-eyebrow {
+            color: #D6B65C;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .flutter-hero h1 {
+            color: #F8F5EC;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(43px, 6vw, 70px);
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .flutter-hero p {
+            max-width: 650px;
+            color: #D6E1D9;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .flutter-btn {
+            display: inline-block;
+            background: #D6B65C;
+            color: #102F2B;
+            padding: 15px 30px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .flutter-btn:hover {
+            background: #F5E7B7;
+            transform: translateY(-3px);
+        }
+
+        /* INTRO */
+
+        .flutter-intro {
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+            background: #173F38;
+        }
+
+        .flutter-intro h2,
+        .flutter-services h2,
+        .flutter-benefits h2,
+        .flutter-process h2,
+        .flutter-faq h2 {
+            font-family: "Playfair Display", serif;
+            color: #F5F1E8;
+            font-size: clamp(32px, 4vw, 46px);
+            line-height: 1.25;
+            margin-bottom: 22px;
+        }
+
+        .flutter-intro p,
+        .flutter-benefits p {
+            color: #C9D8CE;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .flutter-visual {
+            min-height: 390px;
+            padding: 35px;
+            border-radius: 25px;
+            background: linear-gradient(145deg, #315B4C, #24463C);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flutter-phone {
+            width: 205px;
+            height: 350px;
+            padding: 30px 15px;
+            border: 8px solid #E8E2D5;
+            border-radius: 32px;
+            background: #102F2B;
+            text-align: center;
+            color: #F5F1E8;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            transform: rotate(-5deg);
+        }
+
+        .flutter-phone-top {
+            width: 55px;
+            height: 5px;
+            background: #75B9A8;
+            border-radius: 10px;
+            margin: -17px auto 30px;
+        }
+
+        .flutter-phone h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .flutter-phone p {
+            color: #C9D8CE;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .flutter-phone-card {
+            background: #315B4C;
+            color: #F5F1E8;
+            padding: 13px 8px;
+            border-radius: 12px;
+            margin-top: 17px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .flutter-phone-button {
+            background: #D6B65C;
+            color: #102F2B;
+            padding: 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-top: 17px;
+            font-weight: 700;
+        }
+
+        /* SERVICES */
+
+        .flutter-services {
+            padding: 100px 8%;
+            background: #102F2B;
+            text-align: center;
+        }
+
+        .flutter-subtitle {
+            max-width: 650px;
+            margin: 0 auto 50px;
+            color: #BFCFC5;
+            line-height: 1.8;
+        }
+
+        .flutter-service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+            text-align: left;
+        }
+
+        .flutter-service-card {
+            padding: 32px 27px;
+            border-radius: 17px;
+            background: #1B443B;
+            border: 1px solid rgba(214,182,92,0.18);
+            transition: 0.3s;
+        }
+
+        .flutter-service-card:hover {
+            transform: translateY(-7px);
+            border-color: #D6B65C;
+            background: #244D43;
+        }
+
+        .flutter-icon {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #315B4C;
+            color: #E5D19A;
+            border-radius: 14px;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .flutter-service-card h3 {
+            font-family: "Playfair Display", serif;
+            color: #F5F1E8;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .flutter-service-card p {
+            color: #C9D8CE;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* BENEFITS */
+
+        .flutter-benefits {
+            padding: 100px 8%;
+            background: #173F38;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .flutter-benefit-list {
+            display: grid;
+            gap: 23px;
+        }
+
+        .flutter-benefit-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .flutter-check {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: #D6B65C;
+            color: #102F2B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .flutter-benefit-item h3 {
+            color: #F5F1E8;
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .flutter-benefit-item p {
+            color: #C9D8CE;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* PROCESS */
+
+        .flutter-process {
+            padding: 100px 8%;
+            background: #102F2B;
+            text-align: center;
+        }
+
+        .flutter-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: left;
+        }
+
+        .flutter-step {
+            padding: 28px 22px;
+            background: #1B443B;
+            border: 1px solid rgba(214,182,92,0.2);
+            border-radius: 16px;
+        }
+
+        .flutter-step span {
+            color: #D6B65C;
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .flutter-step h3 {
+            color: #F5F1E8;
+            font-size: 18px;
+            margin: 15px 0 10px;
+        }
+
+        .flutter-step p {
+            color: #C9D8CE;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* FAQ */
+
+        .flutter-faq {
+            padding: 100px 8%;
+            background: #173F38;
+        }
+
+        .flutter-faq h2 {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .flutter-faq details {
+            max-width: 900px;
+            margin: 0 auto 15px;
+            padding: 22px 25px;
+            background: #244D43;
+            border: 1px solid rgba(214,182,92,0.2);
+            border-radius: 12px;
+        }
+
+        .flutter-faq summary {
+            color: #F5F1E8;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .flutter-faq details p {
+            color: #C9D8CE;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        /* SERVICE NAVIGATION */
+
+        .flutter-service-navigation {
+            padding: 55px 8%;
+            background: #0B2522;
+            border-top: 1px solid rgba(214,182,92,0.25);
+        }
+
+        .flutter-navigation-heading {
+            color: #F5F1E8;
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .flutter-navigation-grid {
+            max-width: 950px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .flutter-nav-card {
+            display: block;
+            padding: 24px;
+            text-decoration: none;
+            background: #173F38;
+            border: 1px solid rgba(214,182,92,0.3);
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .flutter-nav-card:hover {
+            background: #244D43;
+            border-color: #D6B65C;
+            transform: translateY(-3px);
+        }
+
+        .flutter-nav-card span {
+            display: block;
+            color: #D6B65C;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .flutter-nav-card strong {
+            color: #F5F1E8;
+            font-family: "Playfair Display", serif;
+            font-size: 20px;
+        }
+
+        .flutter-nav-card.next {
+            text-align: right;
+        }
+
+        /* CTA */
+
+        .flutter-cta {
+            padding: 90px 8%;
+            text-align: center;
+            background: #315B4C;
+        }
+
+        .flutter-cta h2 {
+            color: #F5F1E8;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 45px);
+            margin-bottom: 18px;
+        }
+
+        .flutter-cta p {
+            color: #E1E9E1;
+            max-width: 600px;
+            line-height: 1.8;
+            margin: 0 auto 28px;
+        }
+
+        /* FOOTER */
+
+        body.flutter-page .footer {
+            background: #0B2522 !important;
+            color: #F5F1E8 !important;
+            border-top: 1px solid rgba(214,182,92,0.25);
+        }
+
+        body.flutter-page .footer .logo .brand-name {
+            color: #FFFFFF !important;
+            font-size: 22px !important;
+        }
+
+        body.flutter-page .footer p {
+            color: #C9D8CE !important;
+        }
+
+        /* TABLET RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .flutter-intro,
+            .flutter-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .flutter-service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .flutter-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE NAVIGATION */
+
+        @media (max-width: 768px) {
+
+            body.flutter-page .navbar {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            body.flutter-page .menu-toggle {
+                display: block;
+            }
+
+            body.flutter-page .navbar .nav-links {
+                display: none !important;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                box-sizing: border-box;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px 6% 20px;
+                background: #102F2B;
+                border-top: 1px solid rgba(214,182,92,0.2);
+                border-bottom: 1px solid rgba(214,182,92,0.25);
+                z-index: 1000;
+            }
+
+            body.flutter-page .navbar .nav-links.active {
+                display: flex !important;
+            }
+
+            body.flutter-page .navbar .nav-links > a {
+                display: block;
+                padding: 13px 0;
+            }
+
+            body.flutter-page .navbar .dropdown {
+                width: 100%;
+            }
+
+            body.flutter-page .navbar .dropdown > a {
+                display: block;
+                padding: 13px 0;
+            }
+
+            body.flutter-page .navbar .dropdown-content {
+                position: static;
+                display: block;
+                box-shadow: none;
+                margin: 0 0 8px 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            body.flutter-page .navbar .logo img,
+            body.flutter-page .footer .logo img {
+                width: 45px !important;
+                height: 45px !important;
+                min-width: 45px !important;
+                max-width: 45px !important;
+            }
+
+            body.flutter-page .navbar .logo .brand-name,
+            body.flutter-page .footer .logo .brand-name {
+                font-size: 16px !important;
+            }
+
+            .flutter-hero {
+                min-height: 470px;
+                padding: 75px 7%;
+            }
+
+            .flutter-intro,
+            .flutter-services,
+            .flutter-benefits,
+            .flutter-process,
+            .flutter-faq {
+                padding: 70px 7%;
+            }
+
+            .flutter-service-grid,
+            .flutter-process-grid,
+            .flutter-navigation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flutter-visual {
+                min-height: 330px;
+                padding: 20px;
+            }
+
+            .flutter-nav-card.next {
+                text-align: left;
+            }
+
+            .flutter-cta {
+                padding: 70px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body class="flutter-page">
+
+    <!-- HEADER -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="images/minahil-logo.png" alt="minahilwixdesigner logo">
+            <span class="brand-name">minahilwixdesigner</span>
+        </a>
+
+        <button class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links">
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+
+            <div class="dropdown">
+                <a href="#">Services ▾</a>
+                <div class="dropdown-content">
+                    <a href="wix-website-design.html">Wix Website Design</a>
+                    <a href="flutter-app-development.html">Flutter App Development</a>
+                    <a href="social-media-management.html">Social Media Management</a>
+                </div>
+            </div>
+
+            <a href="portfolio.html">My Work</a>
+            <a href="contact.html">Let's Connect</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="flutter-hero">
+
+            <div class="flutter-hero-content">
+
+                <div class="flutter-eyebrow">Flutter App Development</div>
+
+                <h1>Smart Mobile Apps for Growing Wellness Brands</h1>
+
+                <p>
+                    Turn your wellness business ideas into engaging mobile experiences.
+                    I create modern, user-friendly app experiences designed to help
+                    nutritionists and wellness brands connect with their audience.
+                </p>
+
+                <a href="contact.html" class="flutter-btn">Discuss Your App Idea</a>
+
+            </div>
+
+        </section>
+
+        <section class="flutter-intro">
+
+            <div>
+                <h2>Bring Your Wellness Business to Your Customers' Fingertips</h2>
+
+                <p>
+                    A mobile application can make it easier for your customers
+                    to explore your services, access useful information and
+                    stay connected with your brand.
+                </p>
+
+                <p>
+                    Using Flutter, I focus on creating clean, responsive and
+                    intuitive app experiences with a consistent design across
+                    mobile platforms.
+                </p>
+
+                <p>
+                    Whether you need a nutrition tracking concept, a wellness
+                    booking app or a client engagement experience, the goal
+                    is to make every interaction simple.
+                </p>
+            </div>
+
+            <div class="flutter-visual">
+
+                <div class="flutter-phone">
+
+                    <div class="flutter-phone-top"></div>
+
+                    <h3>Wellness Journey</h3>
+
+                    <p>
+                        A little progress every day creates a healthier tomorrow.
+                    </p>
+
+                    <div class="flutter-phone-card">Your Daily Wellness Plan</div>
+                    <div class="flutter-phone-card">Healthy Habits</div>
+
+                    <div class="flutter-phone-button">Explore Your Journey</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="flutter-services">
+
+            <h2>What I Can Build for Your Business</h2>
+
+            <p class="flutter-subtitle">
+                Mobile app solutions designed around the needs of nutritionists,
+                dietitians and wellness-focused businesses.
+            </p>
+
+            <div class="flutter-service-grid">
+
+                <div class="flutter-service-card">
+                    <div class="flutter-icon">📱</div>
+                    <h3>Custom Mobile App Design</h3>
+                    <p>
+                        User-friendly mobile app experiences with a clean layout,
+                        consistent branding and easy navigation.
+                    </p>
+                </div>
+
+                <div class="flutter-service-card">
+                    <div class="flutter-icon">🥗</div>
+                    <h3>Nutrition & Meal Planning Apps</h3>
+                    <p>
+                        App experiences for meal plans, nutrition information,
+                        food tracking and healthy lifestyle content.
+                    </p>
+                </div>
+
+                <div class="flutter-service-card">
+                    <div class="flutter-icon">📅</div>
+                    <h3>Appointment Booking Apps</h3>
+                    <p>
+                        Convenient booking interfaces that help clients explore
+                        services and request appointments.
+                    </p>
+                </div>
+
+                <div class="flutter-service-card">
+                    <div class="flutter-icon">👤</div>
+                    <h3>Client Profile Features</h3>
+                    <p>
+                        Organized profile experiences where users can access
+                        their personal information and app-related content.
+                    </p>
+                </div>
+
+                <div class="flutter-service-card">
+                    <div class="flutter-icon">🔔</div>
+                    <h3>Notifications & Reminders</h3>
+                    <p>
+                        Helpful reminder and notification experiences to keep
+                        users informed and engaged.
+                    </p>
+                </div>
+
+                <div class="flutter-service-card">
+                    <div class="flutter-icon">✨</div>
+                    <h3>Modern App Interfaces</h3>
+                    <p>
+                        Attractive screens and intuitive interactions designed
+                        to make your app enjoyable to use.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="flutter-benefits">
+
+            <div>
+                <h2>Why Choose Flutter for Your Mobile App?</h2>
+
+                <p>
+                    Flutter is a modern development framework that helps create
+                    applications for multiple platforms using a shared codebase.
+                </p>
+
+                <p>
+                    It offers flexibility for building consistent interfaces
+                    and interactive mobile experiences.
+                </p>
+            </div>
+
+            <div class="flutter-benefit-list">
+
+                <div class="flutter-benefit-item">
+                    <div class="flutter-check">✓</div>
+                    <div>
+                        <h3>Cross-Platform Development</h3>
+                        <p>Build experiences for Android and iOS from one codebase.</p>
+                    </div>
+                </div>
+
+                <div class="flutter-benefit-item">
+                    <div class="flutter-check">✓</div>
+                    <div>
+                        <h3>Consistent User Experience</h3>
+                        <p>Maintain a cohesive interface across supported devices.</p>
+                    </div>
+                </div>
+
+                <div class="flutter-benefit-item">
+                    <div class="flutter-check">✓</div>
+                    <div>
+                        <h3>Flexible Design</h3>
+                        <p>Create custom layouts and interactive app components.</p>
+                    </div>
+                </div>
+
+                <div class="flutter-benefit-item">
+                    <div class="flutter-check">✓</div>
+                    <div>
+                        <h3>Scalable Foundation</h3>
+                        <p>Develop an app foundation that can evolve with your business.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="flutter-process">
+
+            <h2>My App Development Process</h2>
+
+            <p class="flutter-subtitle">
+                A clear and organized approach to turning your idea into a mobile experience.
+            </p>
+
+            <div class="flutter-process-grid">
+
+                <div class="flutter-step">
+                    <span>01</span>
+                    <h3>Discovery</h3>
+                    <p>Understand your business, audience, app goals and required features.</p>
+                </div>
+
+                <div class="flutter-step">
+                    <span>02</span>
+                    <h3>Planning & Design</h3>
+                    <p>Plan the app structure, user flow and visual interface.</p>
+                </div>
+
+                <div class="flutter-step">
+                    <span>03</span>
+                    <h3>Development</h3>
+                    <p>Build the app features and create the intended user experience.</p>
+                </div>
+
+                <div class="flutter-step">
+                    <span>04</span>
+                    <h3>Testing & Delivery</h3>
+                    <p>Review the app experience, test functionality and prepare delivery.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="flutter-faq">
+
+            <h2>Frequently Asked Questions</h2>
+
+            <details>
+                <summary>What is Flutter app development?</summary>
+                <p>
+                    Flutter is a framework used to develop applications for
+                    multiple platforms, including Android and iOS, using
+                    a shared codebase.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can you create an app for my nutrition business?</summary>
+                <p>
+                    Yes. App concepts can be planned around nutrition services,
+                    meal planning, client engagement and appointment booking.
+                </p>
+            </details>
+
+            <details>
+                <summary>Will my app work on Android and iOS?</summary>
+                <p>
+                    Flutter supports both platforms. Final platform availability
+                    depends on project requirements and implementation.
+                </p>
+            </details>
+
+            <details>
+                <summary>How long does app development take?</summary>
+                <p>
+                    The timeline depends on the app's features, complexity,
+                    integrations and overall project requirements.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can I discuss my app idea before starting?</summary>
+                <p>
+                    Absolutely. You can share your idea and requirements
+                    through the contact page to discuss the next steps.
+                </p>
+            </details>
+
+        </section>
+
+        <section class="flutter-service-navigation">
+
+            <h2 class="flutter-navigation-heading">Explore My Other Services</h2>
+
+            <div class="flutter-navigation-grid">
+
+                <a href="wix-website-design.html" class="flutter-nav-card">
+                    <span>← PREVIOUS SERVICE</span>
+                    <strong>Wix Website Design</strong>
+                </a>
+
+                <a href="social-media-management.html" class="flutter-nav-card next">
+                    <span>NEXT SERVICE →</span>
+                    <strong>Social Media Management</strong>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="flutter-cta">
+
+            <h2>Have an App Idea in Mind?</h2>
+
+            <p>
+                Let's discuss how a thoughtfully designed mobile application
+                can support your nutrition or wellness business.
+            </p>
+
+            <a href="contact.html" class="flutter-btn">Let's Work Together</a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            <img src="images/minahil-logo.png" alt="minahilwixdesigner logo">
+            <span class="brand-name">minahilwixdesigner</span>
+        </a>
+
+        <p>Creative digital solutions for nutrition and wellness businesses.</p>
+
+        <p>© <span id="year"></span> minahilwixdesigner. All rights reserved.</p>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
