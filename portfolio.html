@@ -9,14 +9,11 @@
   <meta name="description" content="Explore website design, mobile app concepts, and social media design projects by minahilwixdesigner.">
 
   <link rel="stylesheet" href="css/style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* BASE */
-
     body.portfolio-page {
       margin: 0;
       background: #FFFFFF;
@@ -118,7 +115,8 @@
       box-shadow: 0 12px 30px rgba(16,45,79,.12);
     }
 
-    body.portfolio-page .dropdown:hover .dropdown-menu {
+    body.portfolio-page .dropdown:hover .dropdown-menu,
+    body.portfolio-page .dropdown.open .dropdown-menu {
       display: block;
     }
 
@@ -454,7 +452,7 @@
       }
 
       body.portfolio-page .nav-links {
-        display: none;
+        display: none !important;
         position: absolute;
         top: 100%;
         left: 0;
@@ -468,7 +466,7 @@
       }
 
       body.portfolio-page .nav-links.active {
-        display: flex;
+        display: flex !important;
       }
 
       body.portfolio-page .dropdown {
@@ -477,10 +475,14 @@
 
       body.portfolio-page .dropdown-menu {
         position: static;
-        display: block;
+        display: none !important;
         margin-top: 12px;
         box-shadow: none;
         border-radius: 8px;
+      }
+
+      body.portfolio-page .dropdown.open .dropdown-menu {
+        display: block !important;
       }
 
       body.portfolio-page .footer-main {
@@ -524,24 +526,20 @@
 
 <body class="portfolio-page">
 
-  <!-- HEADER -->
   <header class="navbar">
-
     <a href="index.html" class="logo">
       <img src="images/mw-logo-transparent.png" alt="MW Logo">
       <span class="brand-name">minahilwixdesigner</span>
     </a>
 
-    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" type="button">☰</button>
 
     <nav class="nav-links">
-
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
 
       <div class="dropdown">
-        <a href="index.html#services">Services</a>
-
+        <a href="index.html#services" class="services-link">Services</a>
         <div class="dropdown-menu">
           <a href="wix-website-design.html">Wix Website Design</a>
           <a href="flutter-app-development.html">Flutter App Development</a>
@@ -551,148 +549,105 @@
 
       <a href="portfolio.html">My Work</a>
       <a href="contact.html">Let's Connect</a>
-
     </nav>
   </header>
 
   <main>
-
-    <!-- PORTFOLIO HERO -->
     <section class="portfolio-hero">
-
       <span class="eyebrow">MY CREATIVE WORK</span>
-
       <h1>Designs That Bring Digital Ideas to Life</h1>
-
       <p>
         Explore creative website, mobile app, and social media
         design concepts created for nutrition and wellness brands.
       </p>
-
     </section>
 
-    <!-- PROJECTS -->
     <section class="portfolio-content">
-
       <div class="portfolio-heading">
-
         <span class="eyebrow">SELECTED PROJECTS</span>
-
         <h2>My Work & Creative Concepts</h2>
-
         <p>
           A collection of digital design directions across
           different wellness-focused services.
         </p>
-
       </div>
 
       <div class="portfolio-grid">
-
         <article class="project-card">
-
           <div class="project-image">
             <img
               src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
               alt="Healthy food and nutrition website design concept"
               loading="lazy">
           </div>
-
           <div class="project-info">
-
             <span class="project-category">Wix Website Design</span>
-
             <h3>Nutritionist Website Concept</h3>
-
             <p>
               A clean and welcoming website direction for a
               nutrition professional, with an emphasis on
               services, brand identity, and user experience.
             </p>
-
             <span class="concept-label">Concept Project</span>
-
           </div>
         </article>
 
         <article class="project-card">
-
           <div class="project-image">
             <img
               src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85"
               alt="Healthy food mobile app concept"
               loading="lazy">
           </div>
-
           <div class="project-info">
-
             <span class="project-category">Flutter App Development</span>
-
             <h3>Wellness Mobile App Concept</h3>
-
             <p>
               A mobile app concept for a wellness business,
               focused on a simple interface and convenient
               digital interactions.
             </p>
-
             <span class="concept-label">Concept Project</span>
-
           </div>
         </article>
 
         <article class="project-card">
-
           <div class="project-image">
             <img
               src="https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=1000&q=85"
               alt="Fresh healthy ingredients for a wellness brand"
               loading="lazy">
           </div>
-
           <div class="project-info">
-
             <span class="project-category">Social Media Design</span>
-
             <h3>Wellness Social Media Identity</h3>
-
             <p>
               A cohesive social media visual direction for
               nutrition and wellness content, using a clean
               and consistent brand style.
             </p>
-
             <span class="concept-label">Concept Project</span>
-
           </div>
         </article>
 
         <article class="project-card">
-
           <div class="project-image">
             <img
               src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=85"
               alt="Fresh vegetables and nutritious ingredients"
               loading="lazy">
           </div>
-
           <div class="project-info">
-
             <span class="project-category">Digital Brand Experience</span>
-
             <h3>Healthy Living Brand Concept</h3>
-
             <p>
               A creative digital direction combining visual
               consistency, wellness-focused messaging, and
               a professional online presence.
             </p>
-
             <span class="concept-label">Concept Project</span>
-
           </div>
         </article>
-
       </div>
 
       <p class="portfolio-note">
@@ -700,119 +655,114 @@
         projects created to demonstrate possible design directions.
         They are not presented as completed client engagements.
       </p>
-
     </section>
 
-    <!-- CTA -->
     <section class="portfolio-cta">
-
       <h2>Have a Project in Mind?</h2>
-
-      <p>
-        Let's create a digital experience that reflects your brand.
-      </p>
-
+      <p>Let's create a digital experience that reflects your brand.</p>
       <a href="contact.html">Start a Conversation</a>
-
     </section>
-
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-
     <div class="footer-main">
-
       <div>
-
         <a href="index.html" class="logo">
           <img src="images/mw-logo-transparent.png" alt="MW Logo">
           <span class="brand-name">minahilwixdesigner</span>
         </a>
-
         <p>
           Creative digital solutions for nutrition and wellness brands.
         </p>
-
       </div>
 
       <div class="footer-links">
-
         <h3>Quick Links</h3>
-
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="portfolio.html">My Work</a>
         <a href="contact.html">Contact</a>
-
       </div>
 
       <div class="footer-links">
-
         <h3>My Services</h3>
-
         <a href="wix-website-design.html">Wix Website Design</a>
         <a href="flutter-app-development.html">Flutter App Development</a>
         <a href="social-media-management.html">Social Media Management</a>
-
       </div>
-
     </div>
 
     <div class="footer-bottom">
-
       <p>© 2026 minahilwixdesigner. All rights reserved.</p>
-
       <p>Designed with creativity and purpose.</p>
-
     </div>
-
   </footer>
 
-  <!-- MOBILE MENU -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-
       const menuToggle = document.querySelector(".menu-toggle");
       const navLinks = document.querySelector(".nav-links");
+      const dropdown = document.querySelector(".dropdown");
+      const servicesLink = document.querySelector(".services-link");
 
-      if (menuToggle && navLinks) {
-
-        menuToggle.addEventListener("click", function () {
-
-          navLinks.classList.toggle("active");
-
-          const isOpen = navLinks.classList.contains("active");
-
-          menuToggle.textContent = isOpen ? "✕" : "☰";
-          menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-          menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
-          );
-
-        });
-
-        navLinks.querySelectorAll("a").forEach(function (link) {
-
-          link.addEventListener("click", function () {
-
-            if (!link.closest(".dropdown-menu")) {
-              navLinks.classList.remove("active");
-              menuToggle.textContent = "☰";
-              menuToggle.setAttribute("aria-expanded", "false");
-            }
-
-          });
-
-        });
-
+      function closeMenu() {
+        navLinks.classList.remove("active");
+        dropdown.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
       }
 
+      menuToggle.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        if (!isOpen) {
+          dropdown.classList.remove("open");
+        }
+      });
+
+      servicesLink.addEventListener("click", function (event) {
+        if (window.innerWidth <= 760) {
+          event.preventDefault();
+          dropdown.classList.toggle("open");
+        }
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        if (link !== servicesLink) {
+          link.addEventListener("click", closeMenu);
+        }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (
+          !navLinks.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener("scroll", function () {
+        if (window.innerWidth <= 760) {
+          closeMenu();
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 760) {
+          closeMenu();
+        }
+      });
     });
   </script>
-
-  <script src="js/script.js"></script>
 
 </body>
 </html>
