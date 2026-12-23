@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Work | minahilwixdesigner</title>
+  <meta name="description" content="Explore website design, mobile app concepts, and social media design projects by minahilwixdesigner.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body.portfolio-page {
+      margin: 0;
+      background: #FFFFFF;
+      color: #263D52;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    body.portfolio-page * {
+      box-sizing: border-box;
+    }
+
+    body.portfolio-page a {
+      text-decoration: none;
+    }
+
+    body.portfolio-page h1,
+    body.portfolio-page h2,
+    body.portfolio-page h3 {
+      font-family: "Playfair Display", serif;
+    }
+
+    /* HEADER */
+
+    body.portfolio-page .navbar {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #102D4F !important;
+      border-bottom: 2px solid #19B6D2;
+      position: relative;
+      z-index: 1000;
+    }
+
+    body.portfolio-page .navbar .logo,
+    body.portfolio-page .footer .logo {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      flex-shrink: 0;
+    }
+
+    body.portfolio-page .navbar .logo img,
+    body.portfolio-page .footer .logo img {
+      width: 65px !important;
+      height: 65px !important;
+      min-width: 65px !important;
+      max-width: 65px !important;
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      display: block;
+    }
+
+    body.portfolio-page .navbar .brand-name,
+    body.portfolio-page .footer .brand-name {
+      font-family: "Playfair Display", serif !important;
+      font-size: 23px !important;
+      font-weight: 700 !important;
+      white-space: nowrap;
+      color: #FFFFFF !important;
+    }
+
+    body.portfolio-page .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    body.portfolio-page .nav-links a {
+      color: #FFFFFF !important;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .3s ease;
+    }
+
+    body.portfolio-page .nav-links a:hover,
+    body.portfolio-page .nav-links a[href="portfolio.html"] {
+      color: #19B6D2 !important;
+    }
+
+    body.portfolio-page .dropdown {
+      position: relative;
+    }
+
+    body.portfolio-page .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid #D8E8EF;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(16,45,79,.12);
+    }
+
+    body.portfolio-page .dropdown:hover .dropdown-menu,
+    body.portfolio-page .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    body.portfolio-page .dropdown-menu a {
+      display: block;
+      padding: 12px;
+      color: #102D4F !important;
+      border-radius: 6px;
+    }
+
+    body.portfolio-page .dropdown-menu a:hover {
+      background: #EAF5F8;
+      color: #19B6D2 !important;
+    }
+
+    body.portfolio-page .menu-toggle {
+      display: none;
+      color: #FFFFFF;
+      background: transparent;
+      border: none;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* COMMON */
+
+    body.portfolio-page .eyebrow {
+      display: inline-block;
+      color: #19B6D2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* HERO */
+
+    body.portfolio-page .portfolio-hero {
+      padding: 115px 8%;
+      background: #EAF5F8;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.portfolio-page .portfolio-hero::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(25,182,210,.18);
+      border-radius: 50%;
+      top: -130px;
+      left: -80px;
+    }
+
+    body.portfolio-page .portfolio-hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(25,182,210,.18);
+      border-radius: 50%;
+      bottom: -120px;
+      right: -70px;
+    }
+
+    body.portfolio-page .portfolio-hero h1 {
+      max-width: 850px;
+      margin: 18px auto 22px;
+      color: #102D4F;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.15;
+    }
+
+    body.portfolio-page .portfolio-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #607587;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* PORTFOLIO CONTENT */
+
+    body.portfolio-page .portfolio-content {
+      padding: 95px 8%;
+      background: #FFFFFF;
+    }
+
+    body.portfolio-page .portfolio-heading {
+      max-width: 1150px;
+      margin: 0 auto 45px;
+    }
+
+    body.portfolio-page .portfolio-heading h2 {
+      color: #102D4F;
+      font-size: clamp(32px, 4vw, 45px);
+      margin: 12px 0;
+    }
+
+    body.portfolio-page .portfolio-heading p {
+      color: #607587;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* PROJECT GRID */
+
+    body.portfolio-page .portfolio-grid {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    body.portfolio-page .project-card {
+      background: #FFFFFF;
+      overflow: hidden;
+      border: 1px solid #D8E8EF;
+      border-radius: 12px;
+      transition: .3s ease;
+    }
+
+    body.portfolio-page .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(16,45,79,.12);
+      border-color: #19B6D2;
+    }
+
+    body.portfolio-page .project-image {
+      height: 290px;
+      overflow: hidden;
+      background: #EAF5F8;
+    }
+
+    body.portfolio-page .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: .4s ease;
+    }
+
+    body.portfolio-page .project-card:hover .project-image img {
+      transform: scale(1.04);
+    }
+
+    body.portfolio-page .project-info {
+      padding: 27px;
+    }
+
+    body.portfolio-page .project-category {
+      color: #168EAA;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    body.portfolio-page .project-info h3 {
+      color: #102D4F;
+      font-size: 25px;
+      margin: 12px 0;
+    }
+
+    body.portfolio-page .project-info p {
+      color: #607587;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    body.portfolio-page .concept-label {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 8px 13px;
+      background: #EAF5F8;
+      color: #168EAA;
+      border: 1px solid #D8E8EF;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    body.portfolio-page .portfolio-note {
+      max-width: 1150px;
+      margin: 35px auto 0;
+      padding: 18px 20px;
+      background: #EAF5F8;
+      border-left: 3px solid #19B6D2;
+      color: #607587;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* CTA */
+
+    body.portfolio-page .portfolio-cta {
+      padding: 95px 8%;
+      background: #102D4F;
+      text-align: center;
+    }
+
+    body.portfolio-page .portfolio-cta h2 {
+      max-width: 750px;
+      margin: 0 auto 20px;
+      color: #FFFFFF;
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.2;
+    }
+
+    body.portfolio-page .portfolio-cta p {
+      color: rgba(255,255,255,.78);
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    body.portfolio-page .portfolio-cta a {
+      display: inline-block;
+      padding: 15px 29px;
+      background: #19B6D2;
+      color: #102D4F;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s ease;
+    }
+
+    body.portfolio-page .portfolio-cta a:hover {
+      background: #FFFFFF;
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+
+    body.portfolio-page .footer {
+      background: #102D4F;
+      color: #FFFFFF;
+      padding: 55px 8% 20px;
+      border-top: 1px solid rgba(25,182,210,.4);
+    }
+
+    body.portfolio-page .footer-main {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.2fr;
+      gap: 50px;
+      padding-bottom: 40px;
+    }
+
+    body.portfolio-page .footer-main p {
+      color: rgba(255,255,255,.7);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 280px;
+      margin-top: 15px;
+    }
+
+    body.portfolio-page .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    body.portfolio-page .footer-links h3 {
+      color: #19B6D2;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    body.portfolio-page .footer-links a {
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      transition: .3s ease;
+    }
+
+    body.portfolio-page .footer-links a:hover {
+      color: #19B6D2;
+    }
+
+    body.portfolio-page .footer-bottom {
+      max-width: 1150px;
+      margin: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    body.portfolio-page .footer-bottom p {
+      color: rgba(255,255,255,.65);
+      font-size: 11px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      body.portfolio-page .nav-links {
+        gap: 16px;
+      }
+
+      body.portfolio-page .footer-main {
+        gap: 25px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body.portfolio-page .navbar {
+        min-height: 75px;
+        padding: 10px 5%;
+      }
+
+      body.portfolio-page .navbar .logo img,
+      body.portfolio-page .footer .logo img {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        max-width: 48px !important;
+      }
+
+      body.portfolio-page .navbar .brand-name,
+      body.portfolio-page .footer .brand-name {
+        font-size: 17px !important;
+      }
+
+      body.portfolio-page .menu-toggle {
+        display: block;
+      }
+
+      body.portfolio-page .nav-links {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 22px 6%;
+        background: #102D4F;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-top: 1px solid #19B6D2;
+      }
+
+      body.portfolio-page .nav-links.active {
+        display: flex !important;
+      }
+
+      body.portfolio-page .dropdown {
+        width: 100%;
+      }
+
+      body.portfolio-page .dropdown-menu {
+        position: static;
+        display: none !important;
+        margin-top: 12px;
+        box-shadow: none;
+        border-radius: 8px;
+      }
+
+      body.portfolio-page .dropdown.open .dropdown-menu {
+        display: block !important;
+      }
+
+      body.portfolio-page .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body.portfolio-page .portfolio-hero,
+      body.portfolio-page .portfolio-content,
+      body.portfolio-page .portfolio-cta {
+        padding: 65px 6%;
+      }
+
+      body.portfolio-page .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.portfolio-page .project-image {
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body.portfolio-page .portfolio-hero h1 {
+        font-size: 40px;
+      }
+
+      body.portfolio-page .footer-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      body.portfolio-page .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body class="portfolio-page">
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/mw-logo-transparent.png" alt="MW Logo">
+      <span class="brand-name">minahilwixdesigner</span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" type="button">☰</button>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+
+      <div class="dropdown">
+        <a href="index.html#services" class="services-link">Services</a>
+        <div class="dropdown-menu">
+          <a href="wix-website-design.html">Wix Website Design</a>
+          <a href="flutter-app-development.html">Flutter App Development</a>
+          <a href="social-media-management.html">Social Media Management</a>
+        </div>
+      </div>
+
+      <a href="portfolio.html">My Work</a>
+      <a href="contact.html">Let's Connect</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portfolio-hero">
+      <span class="eyebrow">MY CREATIVE WORK</span>
+      <h1>Designs That Bring Digital Ideas to Life</h1>
+      <p>
+        Explore creative website, mobile app, and social media
+        design concepts created for nutrition and wellness brands.
+      </p>
+    </section>
+
+    <section class="portfolio-content">
+      <div class="portfolio-heading">
+        <span class="eyebrow">SELECTED PROJECTS</span>
+        <h2>My Work & Creative Concepts</h2>
+        <p>
+          A collection of digital design directions across
+          different wellness-focused services.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
+              alt="Healthy food and nutrition website design concept"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Wix Website Design</span>
+            <h3>Nutritionist Website Concept</h3>
+            <p>
+              A clean and welcoming website direction for a
+              nutrition professional, with an emphasis on
+              services, brand identity, and user experience.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85"
+              alt="Healthy food mobile app concept"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Flutter App Development</span>
+            <h3>Wellness Mobile App Concept</h3>
+            <p>
+              A mobile app concept for a wellness business,
+              focused on a simple interface and convenient
+              digital interactions.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=1000&q=85"
+              alt="Fresh healthy ingredients for a wellness brand"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Social Media Design</span>
+            <h3>Wellness Social Media Identity</h3>
+            <p>
+              A cohesive social media visual direction for
+              nutrition and wellness content, using a clean
+              and consistent brand style.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=85"
+              alt="Fresh vegetables and nutritious ingredients"
+              loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-category">Digital Brand Experience</span>
+            <h3>Healthy Living Brand Concept</h3>
+            <p>
+              A creative digital direction combining visual
+              consistency, wellness-focused messaging, and
+              a professional online presence.
+            </p>
+            <span class="concept-label">Concept Project</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="portfolio-note">
+        Note: The projects displayed here are illustrative concept
+        projects created to demonstrate possible design directions.
+        They are not presented as completed client engagements.
+      </p>
+    </section>
+
+    <section class="portfolio-cta">
+      <h2>Have a Project in Mind?</h2>
+      <p>Let's create a digital experience that reflects your brand.</p>
+      <a href="contact.html">Start a Conversation</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div>
+        <a href="index.html" class="logo">
+          <img src="images/mw-logo-transparent.png" alt="MW Logo">
+          <span class="brand-name">minahilwixdesigner</span>
+        </a>
+        <p>
+          Creative digital solutions for nutrition and wellness brands.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">My Work</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>My Services</h3>
+        <a href="wix-website-design.html">Wix Website Design</a>
+        <a href="flutter-app-development.html">Flutter App Development</a>
+        <a href="social-media-management.html">Social Media Management</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 minahilwixdesigner. All rights reserved.</p>
+      <p>Designed with creativity and purpose.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      const dropdown = document.querySelector(".dropdown");
+      const servicesLink = document.querySelector(".services-link");
+
+      function closeMenu() {
+        navLinks.classList.remove("active");
+        dropdown.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        if (!isOpen) {
+          dropdown.classList.remove("open");
+        }
+      });
+
+      servicesLink.addEventListener("click", function (event) {
+        if (window.innerWidth <= 760) {
+          event.preventDefault();
+          dropdown.classList.toggle("open");
+        }
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        if (link !== servicesLink) {
+          link.addEventListener("click", closeMenu);
+        }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (
+          !navLinks.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener("scroll", function () {
+        if (window.innerWidth <= 760) {
+          closeMenu();
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 760) {
+          closeMenu();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
