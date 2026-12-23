@@ -86,7 +86,13 @@
             position: relative;
         }
 
+        /* SERVICES DROPDOWN FIX */
+
         body.flutter-page .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
             background: #FFFFFF !important;
             border: 1px solid #D8E8EF !important;
             box-shadow: 0 12px 30px rgba(16,45,79,.15);
@@ -94,6 +100,12 @@
             min-width: 220px;
             padding: 10px 0;
             z-index: 1000;
+        }
+
+        @media (min-width: 769px) {
+            body.flutter-page .dropdown:hover .dropdown-content {
+                display: block;
+            }
         }
 
         body.flutter-page .navbar .nav-links .dropdown .dropdown-content a {
@@ -634,11 +646,17 @@
                 padding: 13px 0;
             }
 
+            /* MOBILE DROPDOWN */
+
             body.flutter-page .navbar .dropdown-content {
                 position: static;
-                display: block;
+                display: none !important;
                 box-shadow: none;
                 margin: 0 0 8px 12px;
+            }
+
+            body.flutter-page .navbar .dropdown.open > .dropdown-content {
+                display: block !important;
             }
 
             body.flutter-page .navbar .nav-links .dropdown .dropdown-content a {
@@ -718,7 +736,8 @@
             <a href="about.html">About</a>
 
             <div class="dropdown">
-                <a href="#">Services ▾</a>
+                <a href="#" class="services-toggle">Services ▾</a>
+
                 <div class="dropdown-content">
                     <a href="wix-website-design.html">Wix Website Design</a>
                     <a href="flutter-app-development.html">Flutter App Development</a>
@@ -1067,6 +1086,100 @@
     </script>
 
     <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const dropdown = document.querySelector(
+                "body.flutter-page .navbar .dropdown"
+            );
+
+            const dropdownLink = dropdown
+                ? dropdown.querySelector(".services-toggle")
+                : null;
+
+            const menuToggle = document.querySelector(
+                "body.flutter-page .menu-toggle"
+            );
+
+            const navLinks = document.querySelector(
+                "body.flutter-page .navbar .nav-links"
+            );
+
+            // Mobile Services dropdown
+            if (dropdown && dropdownLink) {
+
+                dropdownLink.addEventListener("click", function (event) {
+
+                    if (window.innerWidth <= 768) {
+                        event.preventDefault();
+                        event.stopPropagation();
+
+                        dropdown.classList.toggle("open");
+                    }
+
+                });
+
+            }
+
+            // Close dropdown when clicking outside
+            document.addEventListener("click", function (event) {
+
+                if (dropdown && !dropdown.contains(event.target)) {
+                    dropdown.classList.remove("open");
+                }
+
+            });
+
+            // Mobile navigation menu
+            if (menuToggle && navLinks) {
+
+                menuToggle.addEventListener("click", function () {
+
+                    navLinks.classList.toggle("active");
+
+                    const isOpen = navLinks.classList.contains("active");
+
+                    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        isOpen ? "true" : "false"
+                    );
+
+                    menuToggle.setAttribute(
+                        "aria-label",
+                        isOpen ? "Close navigation menu" : "Open navigation menu"
+                    );
+
+                });
+
+            }
+
+            // Reset mobile dropdown on desktop resize
+            window.addEventListener("resize", function () {
+
+                if (window.innerWidth > 768) {
+
+                    if (dropdown) {
+                        dropdown.classList.remove("open");
+                    }
+
+                    if (navLinks) {
+                        navLinks.classList.remove("active");
+                    }
+
+                    if (menuToggle) {
+                        menuToggle.textContent = "☰";
+                        menuToggle.setAttribute("aria-expanded", "false");
+                    }
+
+                }
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>
