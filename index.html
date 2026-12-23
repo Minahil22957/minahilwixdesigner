@@ -1,107 +1,891 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional Wix website design, Flutter app development and social media management for nutritionists and dietitians.">
 
-  <meta name="description" content="Wix website design, Flutter app development and social media management for nutritionists and dietitians.">
-
-  <title>minahilwixdesigner | Digital Solutions for Nutrition Professionals</title>
+  <title>minahilwixdesigner | Digital Solutions for Nutritionists</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* =====================================
-       MINAHILWIXDESIGNER BRAND IDENTITY
-    ===================================== */
+    :root {
+      --navy: #102D4F;
+      --cyan: #19B6D2;
+      --white: #FFFFFF;
+      --light: #EAF5F8;
+      --text: #263D52;
+      --muted: #607587;
+      --border: #D8E8EF;
+    }
 
-    .navbar .logo,
-    .footer .logo {
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .section-padding {
+      padding: 100px 8%;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      min-height: 112px;
+      padding: 20px 7%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--cyan);
+    }
+
+    .logo {
       display: inline-flex;
       align-items: center;
       gap: 13px;
-      text-decoration: none;
       flex-shrink: 0;
+      text-decoration: none;
     }
 
-    /* Logo image */
-
-    .navbar .logo img {
+    .logo img {
+      width: 70px;
+      height: 70px;
+      min-width: 70px;
+      object-fit: contain;
       display: block;
-      width: 65px;
-      height: 65px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 50%;
-      border: 1.5px solid #C9A45C;
-      box-shadow: 0 4px 14px rgba(35, 48, 39, 0.13);
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
     }
 
-    /* Brand username */
-
-    .navbar .logo .brand-name {
-      font-family: "Playfair Display", serif;
+    .brand-name {
+      font-family: 'Playfair Display', serif;
       font-size: 23px;
       font-weight: 700;
-      letter-spacing: -0.8px;
-      color: #344E41;
+      color: white;
+      letter-spacing: -.5px;
       white-space: nowrap;
     }
 
-    /* Footer logo */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+    }
 
-    .footer .logo img {
+    .nav-links > a,
+    .dropdown > a {
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .nav-links > a:hover,
+    .dropdown > a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-links .nav-cta {
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 14px 24px;
+      border-radius: 40px;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: -15px;
+      min-width: 230px;
+      background: white;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 10px 35px rgba(0,0,0,.15);
+    }
+
+    .dropdown:hover .dropdown-menu {
       display: block;
-      width: 65px;
-      height: 65px;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      color: var(--navy);
+      padding: 10px;
+      font-size: 13px;
+      border-radius: 5px;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--light);
+      color: #0799B6;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: white;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: var(--light);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 65px;
+      align-items: center;
+      min-height: 650px;
+      padding-top: 75px;
+      padding-bottom: 85px;
+    }
+
+    .eyebrow {
+      color: #079DB8;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.3px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 5.2vw, 69px);
+      margin-bottom: 25px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 em,
+    h2 em {
+      color: #079DB8;
+      font-style: normal;
+    }
+
+    .hero-content > p {
+      color: var(--muted);
+      max-width: 590px;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 15px 25px;
+      border-radius: 35px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .primary-btn:hover {
+      background: var(--navy);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .secondary-btn {
+      display: inline-block;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      padding: 14px 24px;
+      border-radius: 35px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .secondary-btn:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 42px;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero-bottom span:nth-child(even) {
+      color: var(--cyan);
+    }
+
+    .hero-image {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      justify-self: end;
+      background: transparent;
+    }
+
+    .hero-image > img {
+      width: 100%;
+      height: 490px;
       object-fit: cover;
       object-position: center;
-      border-radius: 50%;
-      border: 1.5px solid #C9A45C;
+      border-radius: 3px;
+      box-shadow: 18px 18px 0 rgba(25,182,210,.18);
+      filter: none;
     }
 
-    .footer .logo .brand-name {
-      font-family: "Playfair Display", serif;
-      font-size: 22px;
+    .hero-floating-card {
+      position: absolute;
+      bottom: 25px;
+      left: -35px;
+      background: white;
+      padding: 19px 22px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border-left: 4px solid var(--cyan);
+      box-shadow: 0 8px 30px rgba(16,45,79,.12);
+      max-width: 300px;
+    }
+
+    .hero-floating-card > span {
+      font-size: 28px;
+      color: var(--cyan);
+    }
+
+    .hero-floating-card strong {
+      display: block;
+      font-size: 12px;
+      color: var(--navy);
+    }
+
+    .hero-floating-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* MARQUEE */
+
+    .marquee {
+      background: var(--navy);
+      color: white;
+      padding: 23px 5%;
+      overflow: hidden;
+    }
+
+    .marquee-content {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
       font-weight: 700;
-      color: #FFFFFF;
-      white-space: nowrap;
     }
 
-    /* Mobile responsive logo */
+    .marquee-content span {
+      color: white;
+    }
 
-    @media (max-width: 900px) {
-      .navbar .logo img {
-        width: 56px;
-        height: 56px;
+    .marquee-content span::first-letter {
+      color: var(--cyan);
+    }
+
+    /* INTRO */
+
+    .intro-section {
+      display: grid;
+      grid-template-columns: .35fr 1fr;
+      gap: 55px;
+      background: white;
+    }
+
+    .section-label {
+      color: #079DB8;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .intro-content {
+      max-width: 800px;
+    }
+
+    .intro-content h2,
+    .section-heading h2,
+    .why-heading h2 {
+      font-size: clamp(35px, 4vw, 51px);
+      margin-bottom: 23px;
+    }
+
+    .intro-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .text-link {
+      display: inline-block;
+      color: #078EAA;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 15px;
+      border-bottom: 1px solid var(--cyan);
+      padding-bottom: 5px;
+    }
+
+    /* SECTIONS */
+
+    .services-section {
+      background: var(--light);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 35px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      max-width: 650px;
+      margin-bottom: 0;
+    }
+
+    .section-heading > p {
+      max-width: 340px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 25px;
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(16,45,79,.09);
+      border-color: var(--cyan);
+    }
+
+    .service-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: #078EAA;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .service-symbol {
+      color: var(--cyan);
+      font-size: 25px;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      margin-bottom: 23px;
+    }
+
+    .service-card h3 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* WORK */
+
+    .work-section {
+      background: white;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 25px;
+    }
+
+    .work-card {
+      background: var(--light);
+      overflow: hidden;
+    }
+
+    .work-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: .4s;
+    }
+
+    .work-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .work-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 22px;
+    }
+
+    .work-info span {
+      color: #078EAA;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .work-info h3 {
+      font-size: 22px;
+      margin-top: 8px;
+    }
+
+    .work-arrow {
+      color: var(--cyan);
+      font-size: 27px !important;
+    }
+
+    .work-info .text-link {
+      margin-top: 0;
+    }
+
+    /* WHY */
+
+    .why-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .why-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .why-heading h2 {
+      color: white;
+    }
+
+    .why-heading > p {
+      color: #D3E1EB;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .why-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 23px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+
+    .why-item > span {
+      color: var(--cyan);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .why-item h3 {
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .why-item p {
+      color: #C5D5E2;
+      font-size: 12px;
+    }
+
+    /* PROCESS */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .process-card {
+      padding: 25px 18px;
+      border: 1px solid var(--border);
+      background: white;
+    }
+
+    .process-card > span {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .process-card h3 {
+      font-size: 21px;
+      margin: 18px 0 10px;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* FAQ */
+
+    .faq-section {
+      background: var(--light);
+    }
+
+    .faq-list {
+      max-width: 850px;
+      margin-top: 35px;
+    }
+
+    .faq-list details {
+      background: white;
+      padding: 20px 25px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .faq-list summary {
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .faq-list details p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    /* CTA */
+
+    .final-cta {
+      background: white;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      max-width: 800px;
+      margin: 0 auto 20px;
+      font-size: clamp(38px, 5vw, 58px);
+    }
+
+    .final-cta p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: var(--navy);
+      color: white;
+      padding: 65px 8% 20px;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.3fr;
+      gap: 50px;
+      padding-bottom: 45px;
+    }
+
+    .footer-main > div:first-child > p {
+      color: #C5D5E2;
+      font-size: 13px;
+      max-width: 280px;
+      margin-top: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links h3 {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--cyan);
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .footer-links a {
+      color: #D5E1E9;
+      font-size: 12px;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.2);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: #C5D5E2;
+      font-size: 11px;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--cyan);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+      .navbar {
+        padding: 18px 5%;
       }
 
-      .navbar .logo .brand-name {
-        font-size: 20px;
+      .nav-links {
+        gap: 16px;
+      }
+
+      .hero {
+        gap: 35px;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .services-grid {
+        gap: 15px;
       }
     }
 
-    @media (max-width: 600px) {
-      .navbar .logo,
-      .footer .logo {
+    @media (max-width: 760px) {
+      .navbar {
+        min-height: 85px;
+      }
+
+      .logo img {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 84px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 25px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .dropdown {
+        width: 100%;
+      }
+
+      .dropdown-menu {
+        display: block;
+        position: static;
+        background: rgba(255,255,255,.08);
+        box-shadow: none;
+        margin-top: 10px;
+      }
+
+      .dropdown-menu a {
+        color: white;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+      }
+
+      .hero-image {
+        max-width: 100%;
+        justify-self: center;
+        margin-top: 25px;
+      }
+
+      .hero-image > img {
+        height: 390px;
+      }
+
+      .hero-floating-card {
+        left: 10px;
+      }
+
+      .intro-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading > p {
+        margin-top: 20px;
+      }
+
+      .services-grid,
+      .work-grid,
+      .why-content {
+        grid-template-columns: 1fr;
+      }
+
+      .why-content {
+        gap: 35px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-main > div:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .section-padding {
+        padding: 70px 7%;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero-image > img {
+        height: 320px;
+      }
+
+      .hero-floating-card {
+        bottom: 12px;
+        max-width: 260px;
+        padding: 13px;
+      }
+
+      .hero-bottom {
         gap: 8px;
+        font-size: 9px;
       }
 
-      .navbar .logo img,
-      .footer .logo img {
-        width: 45px;
-        height: 45px;
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
       }
 
-      .navbar .logo .brand-name,
-      .footer .logo .brand-name {
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-main > div:first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .brand-name {
         font-size: 16px;
       }
     }
@@ -110,796 +894,639 @@
 
 <body>
 
-<!-- ================= HEADER ================= -->
-
 <header class="navbar">
 
-  <a href="index.html" class="logo" aria-label="minahilwixdesigner home">
-
-    <img
-      src="images/minahil-logo.png"
-      alt="Golden leaf M monogram logo"
-    >
-
+  <a href="index.html" class="logo">
+    <img src="images/mw-logo-transparent.png" alt="MW logo">
     <span class="brand-name">minahilwixdesigner</span>
-
   </a>
-
-  <nav class="nav-links">
-
-    <a href="index.html">Home</a>
-
-    <a href="about.html">About</a>
-
-    <div class="dropdown">
-
-      <a href="#services">Services ▾</a>
-
-      <div class="dropdown-menu">
-        <a href="wix-website-design.html">Nutritionist Website Design</a>
-        <a href="flutter-app-development.html">Nutrition App Development</a>
-        <a href="social-media-management.html">Social Media Management</a>
-      </div>
-
-    </div>
-
-    <a href="portfolio.html">My Work</a>
-
-    <a href="contact.html" class="nav-cta">Let's Connect ↗</a>
-
-  </nav>
 
   <button class="menu-toggle" aria-label="Open navigation menu">☰</button>
 
-</header>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
 
+    <div class="dropdown">
+      <a href="#services">Services ▾</a>
+
+      <div class="dropdown-menu">
+        <a href="wix-website-design.html">Wix Website Design</a>
+        <a href="flutter-app-development.html">Flutter App Development</a>
+        <a href="social-media-management.html">Social Media Management</a>
+      </div>
+    </div>
+
+    <a href="portfolio.html">My Work</a>
+    <a href="contact.html" class="nav-cta">Let's Connect ↗</a>
+  </nav>
+
+</header>
 
 <main>
 
-<!-- ================= HERO ================= -->
+  <!-- HERO -->
 
-<section class="hero" id="home">
+  <section class="hero section-padding" id="home">
 
-  <div class="hero-content">
+    <div class="hero-content">
 
-    <span class="eyebrow">
-      DIGITAL SOLUTIONS FOR NUTRITION PROFESSIONALS
-    </span>
+      <span class="eyebrow">DIGITAL SOLUTIONS FOR NUTRITION PROFESSIONALS</span>
 
-    <h1>
-      Helping Nutritionists
-      Build a Stronger
-      <em>Digital Presence.</em>
-    </h1>
+      <h1>
+        Helping Nutritionists Build a Stronger
+        <em>Digital Presence.</em>
+      </h1>
 
-    <p>
-      Are you a nutritionist or dietitian looking to grow your
-      practice? I help nutrition professionals build beautiful
-      websites, develop mobile app experiences and create a
-      consistent social media presence.
-    </p>
+      <p>
+        Are you a nutritionist or dietitian looking to grow your
+        practice? I help nutrition professionals build beautiful
+        websites, develop mobile app experiences and create a
+        consistent social media presence.
+      </p>
 
-    <div class="hero-actions">
+      <div class="hero-actions">
+        <a href="contact.html" class="primary-btn">Let's Grow Your Practice ↗</a>
+        <a href="#services" class="secondary-btn">Explore My Services</a>
+      </div>
 
-      <a href="contact.html" class="primary-btn">
-        Let's Grow Your Practice ↗
-      </a>
-
-      <a href="#services" class="secondary-btn">
-        Explore My Services
-      </a>
+      <div class="hero-bottom">
+        <span>WEBSITE DESIGN</span>
+        <span>✦</span>
+        <span>APP DEVELOPMENT</span>
+        <span>✦</span>
+        <span>SOCIAL MEDIA</span>
+      </div>
 
     </div>
 
-    <div class="hero-bottom">
-      <span>WEBSITE DESIGN</span>
-      <span>✦</span>
-      <span>APP DEVELOPMENT</span>
-      <span>✦</span>
-      <span>SOCIAL MEDIA</span>
+    <div class="hero-image">
+
+      <img
+        src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85"
+        alt="Healthy nutrition food and wellness lifestyle"
+      >
+
+      <div class="hero-floating-card">
+        <span>✳</span>
+        <div>
+          <strong>Built for Nutrition Professionals</strong>
+          <small>Your practice, your digital identity</small>
+        </div>
+      </div>
+
     </div>
 
-  </div>
+  </section>
 
+  <!-- SERVICE STRIP -->
 
-  <div class="hero-image">
+  <section class="marquee">
+    <div class="marquee-content">
+      <span>NUTRITIONIST WEBSITE DESIGN ✦</span>
+      <span>WELLNESS APP DEVELOPMENT ✦</span>
+      <span>SOCIAL MEDIA MANAGEMENT ✦</span>
+      <span>DIGITAL GROWTH SOLUTIONS ✦</span>
+    </div>
+  </section>
 
-    <img
-      src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85"
-      alt="Healthy nutrition food and wellness lifestyle"
-    >
+  <!-- INTRODUCTION -->
 
-    <div class="hero-floating-card">
+  <section class="intro-section section-padding" id="about">
 
-      <span>✳</span>
+    <div class="section-label">01 / WHO I HELP</div>
 
+    <div class="intro-content">
+      <span class="eyebrow">YOUR DIGITAL PARTNER</span>
+
+      <h2>
+        You focus on nutrition. I'll help you build your
+        <em>online presence.</em>
+      </h2>
+
+      <p>
+        Starting or growing a nutrition practice takes more than
+        professional knowledge. Your potential clients also need
+        a place to discover your services, learn about your approach
+        and connect with you online.
+      </p>
+
+      <p>
+        I provide digital design and development services tailored
+        to nutritionists, dietitians and wellness professionals who
+        want to establish a professional online presence.
+      </p>
+
+      <a href="about.html" class="text-link">Get to Know Me ↗</a>
+    </div>
+
+  </section>
+
+  <!-- TARGET CLIENTS -->
+
+  <section class="services-section section-padding">
+
+    <div class="section-label">02 / WHO I WORK WITH</div>
+
+    <div class="section-heading">
       <div>
-        <strong>Built for Nutrition Professionals</strong>
-        <small>Your practice, your digital identity</small>
+        <span class="eyebrow">MADE FOR YOUR PROFESSION</span>
+        <h2>Digital support for <em>nutrition businesses.</em></h2>
       </div>
-
-    </div>
-
-    <div class="hero-image-caption">
-      YOUR PRACTICE DESERVES TO STAND OUT
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ================= MARQUEE ================= -->
-
-<div class="marquee">
-
-  <div class="marquee-content">
-    <span>NUTRITIONIST WEBSITE DESIGN ✦</span>
-    <span>WELLNESS APP DEVELOPMENT ✦</span>
-    <span>SOCIAL MEDIA MANAGEMENT ✦</span>
-    <span>DIGITAL GROWTH SOLUTIONS ✦</span>
-    <span>NUTRITIONIST WEBSITE DESIGN ✦</span>
-    <span>WELLNESS APP DEVELOPMENT ✦</span>
-    <span>SOCIAL MEDIA MANAGEMENT ✦</span>
-    <span>DIGITAL GROWTH SOLUTIONS ✦</span>
-  </div>
-
-</div>
-
-
-<!-- ================= INTRODUCTION ================= -->
-
-<section class="intro-section" id="about">
-
-  <div class="section-label">01 / WHO I HELP</div>
-
-  <div class="intro-content">
-
-    <span class="eyebrow">YOUR DIGITAL PARTNER</span>
-
-    <h2>
-      You focus on nutrition.
-      I'll help you build your
-      <em>online presence.</em>
-    </h2>
-
-    <p>
-      Starting or growing a nutrition practice takes more than
-      professional knowledge. Your potential clients also need
-      a place to discover your services, learn about your approach
-      and connect with you online.
-    </p>
-
-    <p>
-      I provide digital design and development services tailored
-      to nutritionists, dietitians and wellness professionals who
-      want to establish a professional online presence.
-    </p>
-
-    <a href="about.html" class="text-link">
-      Get to Know Me ↗
-    </a>
-
-  </div>
-
-</section>
-
-
-<!-- ================= WHO I WORK WITH ================= -->
-
-<section class="services-section">
-
-  <div class="section-label">02 / WHO I WORK WITH</div>
-
-  <div class="section-heading">
-
-    <div>
-      <span class="eyebrow">MADE FOR YOUR PROFESSION</span>
-
-      <h2>
-        Digital support for
-        <em>nutrition businesses.</em>
-      </h2>
-    </div>
-
-    <p>
-      Whether you're launching your practice or improving
-      your existing online presence, I can help with your
-      digital needs.
-    </p>
-
-  </div>
-
-
-  <div class="services-grid">
-
-    <article class="service-card">
-
-      <div class="service-card-top">
-        <span>01 / NEW PRACTICES</span>
-        <span class="service-symbol">✳</span>
-      </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85"
-        alt="Professional business planning"
-      >
-
-      <h3>Starting Your Nutrition Practice?</h3>
 
       <p>
-        Build your professional identity from the beginning
-        with a website and digital presence that introduces
-        your services to potential clients.
+        Whether you're launching your practice or improving
+        your existing online presence, I can help with your
+        digital needs.
       </p>
-
-    </article>
-
-
-    <article class="service-card">
-
-      <div class="service-card-top">
-        <span>02 / INDEPENDENT PROFESSIONALS</span>
-        <span class="service-symbol">✦</span>
-      </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85"
-        alt="Healthcare professional working with a client"
-      >
-
-      <h3>Growing Your Client Base?</h3>
-
-      <p>
-        Present your expertise, services and booking
-        information online so potential clients can
-        understand how to work with you.
-      </p>
-
-    </article>
-
-
-    <article class="service-card">
-
-      <div class="service-card-top">
-        <span>03 / WELLNESS BRANDS</span>
-        <span class="service-symbol">◎</span>
-      </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85"
-        alt="Fresh healthy food and nutrition ingredients"
-      >
-
-      <h3>Ready to Improve Your Brand?</h3>
-
-      <p>
-        Create a consistent digital identity with a
-        professional website, app experience and
-        social media content.
-      </p>
-
-    </article>
-
-  </div>
-
-</section>
-
-
-<!-- ================= MY SERVICES ================= -->
-
-<section class="work-section" id="services">
-
-  <div class="section-label">03 / MY SERVICES</div>
-
-  <div class="section-heading">
-
-    <div>
-      <span class="eyebrow">YOUR PRACTICE, ONLINE</span>
-
-      <h2>
-        Everything your nutrition business needs
-        to <em>grow digitally.</em>
-      </h2>
     </div>
 
-    <p>
-      Three specialized services to help nutrition
-      professionals create a stronger online experience.
-    </p>
+    <div class="services-grid">
 
-  </div>
-
-
-  <div class="work-grid">
-
-    <article class="work-card work-large">
-
-      <img
-        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
-        alt="Professional website design"
-      >
-
-      <div class="work-info">
-        <div>
-          <span>01 / WIX WEBSITE DESIGN</span>
-          <h3>Professional Websites for Nutritionists</h3>
+      <article class="service-card">
+        <div class="service-card-top">
+          <span>01 / NEW PRACTICES</span>
+          <span class="service-symbol">✳</span>
         </div>
-        <span class="work-arrow">↗</span>
-      </div>
 
-      <div class="work-info">
-        <a href="wix-website-design.html" class="text-link">
-          Explore Website Design ↗
-        </a>
-      </div>
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Professional business planning">
 
-    </article>
+        <h3>Starting Your Nutrition Practice?</h3>
+        <p>
+          Build your professional identity from the beginning
+          with a website and digital presence that introduces
+          your services to potential clients.
+        </p>
+      </article>
 
-
-    <article class="work-card">
-
-      <img
-        src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=85"
-        alt="Mobile application displayed on a smartphone"
-      >
-
-      <div class="work-info">
-        <div>
-          <span>02 / FLUTTER APP DEVELOPMENT</span>
-          <h3>Mobile App Experiences</h3>
+      <article class="service-card">
+        <div class="service-card-top">
+          <span>02 / INDEPENDENT PROFESSIONALS</span>
+          <span class="service-symbol">✦</span>
         </div>
-        <span class="work-arrow">↗</span>
-      </div>
 
-      <div class="work-info">
-        <a href="flutter-app-development.html" class="text-link">
-          Explore App Development ↗
-        </a>
-      </div>
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Healthcare professional working with a client">
 
-    </article>
+        <h3>Growing Your Client Base?</h3>
+        <p>
+          Present your expertise, services and booking
+          information online so potential clients can
+          understand how to work with you.
+        </p>
+      </article>
 
-
-    <article class="work-card">
-
-      <img
-        src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1000&q=85"
-        alt="Social media content workspace"
-      >
-
-      <div class="work-info">
-        <div>
-          <span>03 / SOCIAL MEDIA MANAGEMENT</span>
-          <h3>Creative Social Media Presence</h3>
+      <article class="service-card">
+        <div class="service-card-top">
+          <span>03 / WELLNESS BRANDS</span>
+          <span class="service-symbol">◎</span>
         </div>
-        <span class="work-arrow">↗</span>
+
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85" alt="Fresh healthy food and nutrition ingredients">
+
+        <h3>Ready to Improve Your Brand?</h3>
+        <p>
+          Create a consistent digital identity with a
+          professional website, app experience and
+          social media content.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section class="work-section section-padding" id="services">
+
+    <div class="section-label">03 / MY SERVICES</div>
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR PRACTICE, ONLINE</span>
+        <h2>Everything your nutrition business needs to <em>grow digitally.</em></h2>
       </div>
 
-      <div class="work-info">
-        <a href="social-media-management.html" class="text-link">
-          Explore Social Media ↗
-        </a>
-      </div>
-
-    </article>
-
-  </div>
-
-</section>
-
-
-<!-- ================= WEBSITE SOLUTIONS ================= -->
-
-<section class="intro-section">
-
-  <div class="section-label">04 / WEBSITE SOLUTIONS</div>
-
-  <div class="intro-content">
-
-    <span class="eyebrow">YOUR PROFESSIONAL ONLINE HOME</span>
-
-    <h2>
-      A website that helps potential clients
-      <em>get to know your practice.</em>
-    </h2>
-
-    <p>
-      Your website can introduce your nutrition services,
-      display your professional background, explain your
-      approach and make it easier for visitors to contact you.
-    </p>
-
-    <p>
-      I can create a custom Wix website with sections such as
-      About, Services, Programs, FAQs, Contact and appointment
-      inquiry options, according to your business requirements.
-    </p>
-
-    <a href="wix-website-design.html" class="text-link">
-      Discover Wix Website Design ↗
-    </a>
-
-  </div>
-
-</section>
-
-
-<!-- ================= MOBILE APP SOLUTIONS ================= -->
-
-<section class="services-section">
-
-  <div class="section-label">05 / MOBILE APP SOLUTIONS</div>
-
-  <div class="section-heading">
-
-    <div>
-      <span class="eyebrow">MORE WAYS TO CONNECT</span>
-
-      <h2>
-        Take your nutrition business
-        <em>beyond your website.</em>
-      </h2>
+      <p>
+        Three specialized services to help nutrition
+        professionals create a stronger online experience.
+      </p>
     </div>
 
-    <p>
-      Explore custom mobile app development possibilities
-      for your nutrition and wellness business.
-    </p>
+    <div class="work-grid">
 
-  </div>
+      <article class="work-card">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85" alt="Professional website design displayed on a computer">
 
+        <div class="work-info">
+          <div>
+            <span>01 / WIX WEBSITE DESIGN</span>
+            <h3>Professional Websites for Nutritionists</h3>
+          </div>
+          <span class="work-arrow">↗</span>
+        </div>
 
-  <div class="services-grid">
+        <div class="work-info">
+          <a href="wix-website-design.html" class="text-link">Explore Website Design ↗</a>
+        </div>
+      </article>
 
-    <article class="service-card">
-      <span class="service-symbol">01</span>
-      <h3>Client Experience</h3>
-      <p>
-        Explore app experiences that make it easier for
-        clients to access your business information and services.
-      </p>
-    </article>
+      <article class="work-card">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=85" alt="Mobile application displayed on a smartphone">
 
-    <article class="service-card">
-      <span class="service-symbol">02</span>
-      <h3>Wellness Features</h3>
-      <p>
-        Custom feature ideas such as food logging, educational
-        content and wellness tracking, depending on project scope.
-      </p>
-    </article>
+        <div class="work-info">
+          <div>
+            <span>02 / FLUTTER APP DEVELOPMENT</span>
+            <h3>Mobile App Experiences</h3>
+          </div>
+          <span class="work-arrow">↗</span>
+        </div>
 
-    <article class="service-card">
-      <span class="service-symbol">03</span>
-      <h3>Business Applications</h3>
-      <p>
-        Mobile app experiences designed around your business
-        requirements and client journey.
-      </p>
-    </article>
+        <div class="work-info">
+          <a href="flutter-app-development.html" class="text-link">Explore App Development ↗</a>
+        </div>
+      </article>
 
-  </div>
+      <article class="work-card">
+        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1000&q=85" alt="Social media content and digital marketing workspace">
 
-  <div style="margin-top:35px;">
-    <a href="flutter-app-development.html" class="text-link">
-      Explore Flutter App Development ↗
-    </a>
-  </div>
+        <div class="work-info">
+          <div>
+            <span>03 / SOCIAL MEDIA MANAGEMENT</span>
+            <h3>Creative Social Media Presence</h3>
+          </div>
+          <span class="work-arrow">↗</span>
+        </div>
 
-</section>
+        <div class="work-info">
+          <a href="social-media-management.html" class="text-link">Explore Social Media ↗</a>
+        </div>
+      </article>
 
+    </div>
+  </section>
 
-<!-- ================= SOCIAL MEDIA ================= -->
+  <!-- WEBSITE SOLUTIONS -->
 
-<section class="why-section">
+  <section class="intro-section section-padding">
 
-  <div class="section-label">06 / SOCIAL MEDIA PRESENCE</div>
+    <div class="section-label">04 / WEBSITE SOLUTIONS</div>
 
-  <div class="why-content">
-
-    <div class="why-heading">
-
-      <span class="eyebrow">SHOW UP WITH CONFIDENCE</span>
+    <div class="intro-content">
+      <span class="eyebrow">YOUR PROFESSIONAL ONLINE HOME</span>
 
       <h2>
-        Make your nutrition brand
-        <em>recognizable online.</em>
+        A website that helps potential clients
+        <em>get to know your practice.</em>
       </h2>
 
       <p>
-        A consistent social media presence can help people
-        discover your practice and understand the services
-        you offer.
+        Your website can introduce your nutrition services,
+        display your professional background, explain your
+        approach and make it easier for visitors to contact you.
       </p>
 
-      <a href="social-media-management.html" class="primary-btn">
-        Explore Social Media Services ↗
-      </a>
+      <p>
+        I can create a custom Wix website with sections such as
+        About, Services, Programs, FAQs, Contact and appointment
+        inquiry options, according to your business requirements.
+      </p>
+
+      <a href="wix-website-design.html" class="text-link">Discover Wix Website Design ↗</a>
+    </div>
+  </section>
+
+  <!-- APP SOLUTIONS -->
+
+  <section class="services-section section-padding">
+
+    <div class="section-label">05 / MOBILE APP SOLUTIONS</div>
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">MORE WAYS TO CONNECT</span>
+        <h2>Take your nutrition business <em>beyond your website.</em></h2>
+      </div>
+
+      <p>
+        Explore custom mobile app development possibilities
+        for your nutrition and wellness business.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card">
+        <span class="service-symbol">01</span>
+        <h3>Client Experience</h3>
+        <p>
+          Explore app experiences that make it easier for
+          clients to access your business information and services.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <span class="service-symbol">02</span>
+        <h3>Wellness Features</h3>
+        <p>
+          Custom feature ideas such as food logging, educational
+          content and wellness tracking, depending on project scope.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <span class="service-symbol">03</span>
+        <h3>Business Applications</h3>
+        <p>
+          Mobile app experiences designed around your business
+          requirements and client journey.
+        </p>
+      </article>
 
     </div>
 
+    <a href="flutter-app-development.html" class="text-link">Explore Flutter App Development ↗</a>
+  </section>
 
-    <div class="why-list">
+  <!-- SOCIAL MEDIA -->
 
-      <div class="why-item">
+  <section class="why-section section-padding">
+
+    <div class="section-label">06 / SOCIAL MEDIA PRESENCE</div>
+
+    <div class="why-content">
+
+      <div class="why-heading">
+        <span class="eyebrow">SHOW UP WITH CONFIDENCE</span>
+
+        <h2>Make your nutrition brand <em>recognizable online.</em></h2>
+
+        <p>
+          A consistent social media presence can help people
+          discover your practice and understand the services
+          you offer.
+        </p>
+
+        <a href="social-media-management.html" class="primary-btn">Explore Social Media Services ↗</a>
+      </div>
+
+      <div class="why-list">
+
+        <div class="why-item">
+          <span>01</span>
+          <div>
+            <h3>Branded Post Designs</h3>
+            <p>Creative visual content aligned with your brand.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <span>02</span>
+          <div>
+            <h3>Content Planning</h3>
+            <p>Organized content ideas and publishing calendars.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <span>03</span>
+          <div>
+            <h3>Reels & Creative Ideas</h3>
+            <p>Visual content concepts for your social channels.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <span>04</span>
+          <div>
+            <h3>Account Management</h3>
+            <p>Support with maintaining a consistent social presence.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+
+  <section class="process-section section-padding" id="portfolio">
+
+    <div class="section-label">07 / MY PORTFOLIO</div>
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">CREATIVE WORK & CONCEPTS</span>
+        <h2>Thoughtful design for <em>nutrition brands.</em></h2>
+      </div>
+
+      <a href="portfolio.html" class="text-link">View My Portfolio ↗</a>
+    </div>
+
+    <p style="color:var(--muted);font-size:13px;max-width:650px;">
+      Explore selected website, mobile app and social media
+      concepts created for nutrition and wellness business needs.
+    </p>
+
+  </section>
+
+  <!-- PROCESS -->
+
+  <section class="services-section section-padding">
+
+    <div class="section-label">08 / HOW WE WORK TOGETHER</div>
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">SIMPLE & CLEAR PROCESS</span>
+        <h2>From your business idea to <em>your digital presence.</em></h2>
+      </div>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-card">
         <span>01</span>
-        <div>
-          <h3>Branded Post Designs</h3>
-          <p>Creative visual content aligned with your brand.</p>
-        </div>
+        <h3>Discover</h3>
+        <p>Understand your practice and business goals.</p>
       </div>
 
-      <div class="why-item">
+      <div class="process-card">
         <span>02</span>
-        <div>
-          <h3>Content Planning</h3>
-          <p>Organized content ideas and publishing calendars.</p>
-        </div>
+        <h3>Plan</h3>
+        <p>Discuss your requirements and project direction.</p>
       </div>
 
-      <div class="why-item">
+      <div class="process-card">
         <span>03</span>
-        <div>
-          <h3>Reels & Creative Ideas</h3>
-          <p>Visual content concepts for your social channels.</p>
-        </div>
+        <h3>Create</h3>
+        <p>Design and develop your selected solution.</p>
       </div>
 
-      <div class="why-item">
+      <div class="process-card">
         <span>04</span>
-        <div>
-          <h3>Account Management</h3>
-          <p>Support with maintaining a consistent social presence.</p>
-        </div>
+        <h3>Review</h3>
+        <p>Review the work and refine the details.</p>
+      </div>
+
+      <div class="process-card">
+        <span>05</span>
+        <h3>Deliver</h3>
+        <p>Receive your completed digital project.</p>
       </div>
 
     </div>
+  </section>
 
-  </div>
+  <!-- FAQ -->
 
-</section>
+  <section class="faq-section section-padding">
 
+    <div class="section-label">09 / FREQUENTLY ASKED QUESTIONS</div>
 
-<!-- ================= PORTFOLIO ================= -->
-
-<section class="process-section" id="portfolio">
-
-  <div class="section-label">07 / MY PORTFOLIO</div>
-
-  <div class="section-heading">
-
-    <div>
-      <span class="eyebrow">CREATIVE WORK & CONCEPTS</span>
-
-      <h2>
-        Thoughtful design for
-        <em>nutrition brands.</em>
-      </h2>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">LET'S CLEAR THINGS UP</span>
+        <h2>Questions from <em>nutrition professionals.</em></h2>
+      </div>
     </div>
 
-    <a href="portfolio.html" class="text-link">
-      View My Portfolio ↗
-    </a>
+    <div class="faq-list">
 
-  </div>
+      <details>
+        <summary>Do you design websites specifically for nutritionists?</summary>
+        <p>Yes. My website design services are tailored to the needs of nutritionists, dietitians and wellness businesses.</p>
+      </details>
 
-  <p style="color:var(--muted);font-size:13px;max-width:650px;">
-    Explore selected website, mobile app and social media
-    concepts created for nutrition and wellness business needs.
-  </p>
+      <details>
+        <summary>Can you build a website for my new nutrition practice?</summary>
+        <p>Yes. We can plan a Wix website that introduces your practice, professional background, services and contact options.</p>
+      </details>
 
-</section>
+      <details>
+        <summary>Can you develop a mobile app for my nutrition business?</summary>
+        <p>Yes. I offer Flutter app development for custom nutrition and wellness business requirements.</p>
+      </details>
 
+      <details>
+        <summary>Can you manage my nutrition business social media?</summary>
+        <p>I offer social media content design, planning and management support tailored to your brand.</p>
+      </details>
 
-<!-- ================= PROCESS ================= -->
+      <details>
+        <summary>Do you work with nutritionists in New York?</summary>
+        <p>My portfolio is designed to serve nutrition and wellness professionals in New York and other locations. We can discuss your project requirements online.</p>
+      </details>
 
-<section class="services-section">
-
-  <div class="section-label">08 / HOW WE WORK TOGETHER</div>
-
-  <div class="section-heading">
-
-    <div>
-      <span class="eyebrow">SIMPLE & CLEAR PROCESS</span>
-
-      <h2>
-        From your business idea to
-        <em>your digital presence.</em>
-      </h2>
     </div>
+  </section>
 
-  </div>
+  <!-- FINAL CTA -->
 
+  <section class="final-cta section-padding" id="contact">
 
-  <div class="process-grid">
+    <span class="eyebrow">YOUR NUTRITION BUSINESS DESERVES A GREAT ONLINE PRESENCE</span>
 
-    <div class="process-card">
-      <span>01</span>
-      <h3>Discover</h3>
-      <p>Understand your practice and business goals.</p>
-    </div>
+    <h2>Ready to grow your <em>nutrition practice?</em></h2>
 
-    <div class="process-card">
-      <span>02</span>
-      <h3>Plan</h3>
-      <p>Discuss your requirements and project direction.</p>
-    </div>
+    <p>
+      Let's create a website, mobile app or social media
+      experience that represents your business professionally.
+    </p>
 
-    <div class="process-card">
-      <span>03</span>
-      <h3>Create</h3>
-      <p>Design and develop your selected solution.</p>
-    </div>
-
-    <div class="process-card">
-      <span>04</span>
-      <h3>Review</h3>
-      <p>Review the work and refine the details.</p>
-    </div>
-
-    <div class="process-card">
-      <span>05</span>
-      <h3>Deliver</h3>
-      <p>Receive your completed digital project.</p>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ================= FAQ ================= -->
-
-<section class="faq-section">
-
-  <div class="section-label">09 / FREQUENTLY ASKED QUESTIONS</div>
-
-  <div class="section-heading">
-
-    <div>
-      <span class="eyebrow">LET'S CLEAR THINGS UP</span>
-      <h2>Questions from <em>nutrition professionals.</em></h2>
-    </div>
-
-  </div>
-
-
-  <div class="faq-list">
-
-    <details>
-      <summary>Do you design websites specifically for nutritionists?</summary>
-      <p>
-        Yes. My website design services are tailored to the
-        needs of nutritionists, dietitians and wellness businesses.
-      </p>
-    </details>
-
-    <details>
-      <summary>Can you build a website for my new nutrition practice?</summary>
-      <p>
-        Yes. We can plan a Wix website that introduces your
-        practice, professional background, services and contact options.
-      </p>
-    </details>
-
-    <details>
-      <summary>Can you develop a mobile app for my nutrition business?</summary>
-      <p>
-        Yes. I offer Flutter app development for custom
-        nutrition and wellness business requirements.
-      </p>
-    </details>
-
-    <details>
-      <summary>Can you manage my nutrition business social media?</summary>
-      <p>
-        I offer social media content design, planning and
-        management support tailored to your brand.
-      </p>
-    </details>
-
-    <details>
-      <summary>Do you work with nutritionists in New York?</summary>
-      <p>
-        My portfolio is designed to serve nutrition and
-        wellness professionals in New York and other locations.
-        We can discuss your project requirements online.
-      </p>
-    </details>
-
-  </div>
-
-</section>
-
-
-<!-- ================= FINAL CTA ================= -->
-
-<section class="final-cta" id="contact">
-
-  <span class="eyebrow">
-    YOUR NUTRITION BUSINESS DESERVES A GREAT ONLINE PRESENCE
-  </span>
-
-  <h2>
-    Ready to grow your
-    <em>nutrition practice?</em>
-  </h2>
-
-  <p>
-    Let's create a website, mobile app or social media
-    experience that represents your business professionally.
-  </p>
-
-  <a href="contact.html" class="primary-btn">
-    Let's Discuss Your Project ↗
-  </a>
-
-</section>
+    <a href="contact.html" class="primary-btn">Let's Discuss Your Project ↗</a>
+  </section>
 
 </main>
 
-
-<!-- ================= FOOTER ================= -->
+<!-- FOOTER -->
 
 <footer class="footer">
 
   <div class="footer-main">
 
     <div>
-
-      <a href="index.html" class="logo" aria-label="minahilwixdesigner home">
-
-        <img
-          src="images/minahil-logo.png"
-          alt="Golden leaf M monogram logo"
-        >
-
+      <a href="index.html" class="logo">
+        <img src="images/mw-logo-transparent.png" alt="MW logo">
         <span class="brand-name">minahilwixdesigner</span>
-
       </a>
 
       <p>
         Digital design and development solutions
         for nutrition professionals.
       </p>
-
     </div>
 
-
     <div class="footer-links">
-
+      <h3>Quick Links</h3>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="contact.html">Contact</a>
-
     </div>
 
-
     <div class="footer-links">
-
+      <h3>My Services</h3>
       <a href="wix-website-design.html">Wix Website Design</a>
       <a href="flutter-app-development.html">Flutter App Development</a>
       <a href="social-media-management.html">Social Media Management</a>
-
     </div>
 
   </div>
 
-
   <div class="footer-bottom">
-
     <p>© 2026 minahilwixdesigner. All rights reserved.</p>
-
     <a href="#home">Back to top ↑</a>
-
   </div>
 
 </footer>
 
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
 
-<script src="js/script.js"></script>
+  menuToggle.addEventListener("click", function () {
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("active");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (
+      !navLinks.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      navLinks.classList.remove("active");
+      menuToggle.textContent = "☰";
+    }
+  });
+
+  const faqItems = document.querySelectorAll(".faq-list details");
+
+  faqItems.forEach(function (item) {
+    item.addEventListener("toggle", function () {
+      if (item.open) {
+        faqItems.forEach(function (otherItem) {
+          if (otherItem !== item) {
+            otherItem.open = false;
+          }
+        });
+      }
+    });
+  });
+</script>
 
 </body>
 </html>

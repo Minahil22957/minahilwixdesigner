@@ -1,29 +1,36 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
-/* =================================
-   01. GLOBAL THEME
-================================= */
+/* =========================================
+   MINAHILWIXDESIGNER
+   WARM EARTHY BOTANICAL THEME
+========================================= */
 
 :root {
-  --forest: #173F46;
-  --green: #246B62;
-  --sage: #75B9A8;
-  --light-sage: #E8EDE5;
-  --cream: #F0EEE5;
+  --forest: #593A25;
+  --green: #718B43;
+  --bright-green: #879B50;
+  --sage: #B7D96B;
+  --light-sage: #E9E1D2;
+  --cream: #F2E5D5;
   --white: #FFFFFF;
-  --gold: #D6B65C;
-  --olive: #C6D9CE;
-  --text: #173F46;
-  --muted: #637771;
-  --border: #D5DED8;
+  --gold: #B77E54;
+  --coral: #B77E54;
+  --olive: #718B43;
+  --text: #493526;
+  --muted: #786653;
+  --border: #D8C5AE;
 
   --heading: "Playfair Display", serif;
   --body: "DM Sans", sans-serif;
 
-  --shadow: 0 15px 40px rgba(23, 63, 70, 0.12);
+  --shadow: 0 15px 40px rgba(89, 58, 37, 0.13);
   --transition: .3s ease;
 }
+
+/* =========================================
+   GLOBAL
+========================================= */
 
 * {
   margin: 0;
@@ -88,13 +95,13 @@ h1 em, h2 em {
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 700;
-  color: var(--green);
+  color: var(--olive);
   margin-bottom: 35px;
 }
 
-/* =================================
-   02. BUTTONS
-================================= */
+/* =========================================
+   BUTTONS
+========================================= */
 
 .primary-btn,
 .secondary-btn {
@@ -105,19 +112,19 @@ h1 em, h2 em {
   padding: 15px 25px;
   border-radius: 50px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   transition: var(--transition);
 }
 
 .primary-btn {
-  background: var(--forest);
+  background: var(--green);
   color: white;
-  border: 1px solid var(--forest);
+  border: 1px solid var(--green);
 }
 
 .primary-btn:hover {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--forest);
+  border-color: var(--forest);
   transform: translateY(-3px);
   box-shadow: var(--shadow);
 }
@@ -125,12 +132,12 @@ h1 em, h2 em {
 .secondary-btn {
   border: 1px solid var(--green);
   color: var(--forest);
-  background: transparent;
+  background: var(--white);
 }
 
 .secondary-btn:hover {
-  background: var(--green);
-  color: white;
+  background: var(--sage);
+  color: var(--forest);
   transform: translateY(-3px);
 }
 
@@ -139,19 +146,19 @@ h1 em, h2 em {
   color: var(--green);
   font-weight: 700;
   font-size: 13px;
-  border-bottom: 1px solid var(--green);
+  border-bottom: 2px solid var(--gold);
   padding-bottom: 5px;
   transition: var(--transition);
 }
 
 .text-link:hover {
   color: var(--forest);
-  border-color: var(--forest);
+  border-color: var(--green);
 }
 
-/* =================================
-   03. NAVIGATION
-================================= */
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .navbar {
   position: sticky;
@@ -164,9 +171,8 @@ h1 em, h2 em {
   align-items: center;
   justify-content: space-between;
   gap: 35px;
-  background: rgba(240, 238, 229, .97);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
+  background: var(--forest);
+  border-bottom: 3px solid var(--sage);
 }
 
 .logo {
@@ -175,12 +181,18 @@ h1 em, h2 em {
   font-size: 25px;
   font-weight: 700;
   letter-spacing: -1px;
-  color: var(--forest);
+  color: white;
   white-space: nowrap;
 }
 
 .logo span {
-  color: var(--green);
+  color: var(--sage);
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
 }
 
 .nav-links {
@@ -192,7 +204,7 @@ h1 em, h2 em {
 
 .nav-links > a,
 .dropdown > a {
-  color: var(--text);
+  color: white;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -201,19 +213,19 @@ h1 em, h2 em {
 
 .nav-links > a:hover,
 .dropdown > a:hover {
-  color: var(--green);
+  color: var(--sage);
 }
 
 .nav-links .nav-cta {
-  background: var(--forest);
-  color: white;
+  background: var(--sage);
+  color: var(--forest);
   padding: 13px 22px;
   border-radius: 40px;
 }
 
 .nav-links .nav-cta:hover {
-  background: var(--green);
-  color: white;
+  background: var(--cream);
+  color: var(--forest);
 }
 
 .dropdown {
@@ -272,15 +284,17 @@ h1 em, h2 em {
 
 .menu-toggle {
   display: none;
-  border: 0;
+  border: 1px solid var(--sage);
   background: transparent;
-  color: var(--forest);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 11px;
   font-size: 27px;
 }
 
-/* =================================
-   04. HERO SECTION
-================================= */
+/* =========================================
+   HERO
+========================================= */
 
 .hero {
   min-height: 650px;
@@ -291,8 +305,8 @@ h1 em, h2 em {
   align-items: center;
   gap: 55px;
   background:
-    radial-gradient(circle at 15% 15%, rgba(117,185,168,.22), transparent 35%),
-    var(--cream);
+    radial-gradient(circle at 10% 10%, rgba(183,217,107,.20), transparent 30%),
+    linear-gradient(125deg, #E8D7C3 0%, #C6A98D 55%, #E9E1D2 100%);
 }
 
 .hero-content {
@@ -333,14 +347,14 @@ h1 em, h2 em {
   align-items: center;
   flex-wrap: wrap;
   gap: 13px;
-  color: var(--green);
+  color: var(--forest);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.3px;
 }
 
 .hero-bottom span:nth-child(even) {
-  color: var(--gold);
+  color: var(--green);
 }
 
 .hero-image {
@@ -354,6 +368,8 @@ h1 em, h2 em {
   height: 100%;
   object-fit: cover;
   border-radius: 190px 190px 8px 8px;
+  border: 6px solid white;
+  box-shadow: var(--shadow);
 }
 
 .hero-floating-card {
@@ -365,6 +381,7 @@ h1 em, h2 em {
   gap: 13px;
   padding: 17px 20px;
   background: white;
+  border-left: 5px solid var(--gold);
   border-radius: 12px;
   box-shadow: var(--shadow);
   max-width: 290px;
@@ -396,22 +413,24 @@ h1 em, h2 em {
   right: 15px;
   bottom: 15px;
   padding: 9px 13px;
-  background: var(--forest);
+  background: var(--gold);
   color: white;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
-/* =================================
-   05. MARQUEE
-================================= */
+/* =========================================
+   MARQUEE
+========================================= */
 
 .marquee {
   padding: 20px 0;
   background: var(--green);
   color: white;
   overflow: hidden;
+  border-top: 3px solid var(--sage);
+  border-bottom: 3px solid var(--sage);
 }
 
 .marquee-content {
@@ -424,7 +443,7 @@ h1 em, h2 em {
   padding: 0 30px;
   white-space: nowrap;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
@@ -433,12 +452,24 @@ h1 em, h2 em {
   to { transform: translateX(-50%); }
 }
 
-/* =================================
-   06. INTRODUCTION
-================================= */
+/* =========================================
+   INTRODUCTION
+========================================= */
 
 .intro-section {
-  background: white;
+  background: var(--white);
+  position: relative;
+}
+
+.intro-section::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 75%;
+  top: 12%;
+  left: 0;
+  background: var(--gold);
+  border-radius: 0 10px 10px 0;
 }
 
 .intro-content {
@@ -467,9 +498,9 @@ h1 em, h2 em {
   margin-top: 13px;
 }
 
-/* =================================
-   07. SECTION HEADINGS
-================================= */
+/* =========================================
+   SECTION HEADINGS
+========================================= */
 
 .section-heading {
   display: flex;
@@ -499,12 +530,13 @@ h1 em, h2 em {
   font-size: 14px;
 }
 
-/* =================================
-   08. TARGET CLIENTS
-================================= */
+/* =========================================
+   SERVICES
+========================================= */
 
 .services-section {
   background: var(--light-sage);
+  position: relative;
 }
 
 .services-grid {
@@ -516,14 +548,16 @@ h1 em, h2 em {
 .service-card {
   background: var(--white);
   padding: 18px;
-  border-radius: 14px;
+  border-radius: 17px;
   transition: var(--transition);
-  border: 1px solid rgba(23,63,70,.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 22px rgba(89,58,37,.06);
 }
 
 .service-card:hover {
-  transform: translateY(-7px);
+  transform: translateY(-8px);
   box-shadow: var(--shadow);
+  border-color: var(--green);
 }
 
 .service-card-top {
@@ -543,7 +577,7 @@ h1 em, h2 em {
 }
 
 .service-symbol {
-  color: var(--green);
+  color: var(--gold);
   font-size: 25px;
 }
 
@@ -551,7 +585,7 @@ h1 em, h2 em {
   width: 100%;
   height: 205px;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: 11px;
   margin-bottom: 20px;
 }
 
@@ -567,9 +601,9 @@ h1 em, h2 em {
   font-size: 13px;
 }
 
-/* =================================
-   09. MY SERVICES
-================================= */
+/* =========================================
+   WORK / SERVICES SHOWCASE
+========================================= */
 
 .work-section {
   background: var(--forest);
@@ -590,7 +624,7 @@ h1 em, h2 em {
 }
 
 .work-section .section-heading > p {
-  color: rgba(255,255,255,.7);
+  color: #E9E1D2;
 }
 
 .work-grid {
@@ -601,14 +635,15 @@ h1 em, h2 em {
 
 .work-card {
   overflow: hidden;
-  background: #246B62;
-  border-radius: 13px;
+  background: white;
+  border-radius: 15px;
   transition: var(--transition);
+  border-bottom: 5px solid var(--gold);
 }
 
 .work-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0,0,0,.15);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.2);
 }
 
 .work-card.work-large {
@@ -634,14 +669,14 @@ h1 em, h2 em {
 }
 
 .work-info span:not(.work-arrow) {
-  color: var(--gold);
+  color: var(--green);
   font-size: 9px;
   letter-spacing: 1.3px;
   font-weight: 700;
 }
 
 .work-info h3 {
-  color: white;
+  color: var(--forest);
   font-size: 23px;
   margin-top: 7px;
   line-height: 1.25;
@@ -649,17 +684,17 @@ h1 em, h2 em {
 
 .work-arrow {
   font-size: 25px;
-  color: var(--sage);
+  color: var(--gold);
 }
 
 .work-info .text-link {
-  color: white;
-  border-color: var(--sage);
+  color: var(--green);
+  border-color: var(--gold);
 }
 
-/* =================================
-   10. SOCIAL MEDIA
-================================= */
+/* =========================================
+   WHY WORK WITH ME
+========================================= */
 
 .why-section {
   background: var(--cream);
@@ -690,9 +725,10 @@ h1 em, h2 em {
 }
 
 .why-list {
-  background: var(--light-sage);
+  background: var(--green);
   padding: 20px 30px;
-  border-radius: 15px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
 }
 
 .why-item {
@@ -700,7 +736,7 @@ h1 em, h2 em {
   align-items: flex-start;
   gap: 20px;
   padding: 22px 0;
-  border-bottom: 1px solid rgba(23,63,70,.15);
+  border-bottom: 1px solid rgba(255,255,255,.2);
 }
 
 .why-item:last-child {
@@ -710,26 +746,26 @@ h1 em, h2 em {
 .why-item > span {
   font-family: var(--heading);
   font-size: 25px;
-  color: var(--green);
+  color: var(--sage);
 }
 
 .why-item h3 {
-  color: var(--forest);
+  color: white;
   font-size: 21px;
   margin-bottom: 5px;
 }
 
 .why-item p {
-  color: var(--muted);
+  color: #E9E1D2;
   font-size: 12px;
 }
 
-/* =================================
-   11. PORTFOLIO
-================================= */
+/* =========================================
+   PROCESS
+========================================= */
 
 .process-section {
-  background: white;
+  background: var(--white);
 }
 
 .process-section > p {
@@ -744,10 +780,6 @@ h1 em, h2 em {
   flex-shrink: 0;
 }
 
-/* =================================
-   12. WORK PROCESS
-================================= */
-
 .process-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -758,14 +790,19 @@ h1 em, h2 em {
 .process-card {
   padding: 25px 17px;
   background: var(--cream);
-  border-top: 3px solid var(--sage);
-  border-radius: 0 0 10px 10px;
+  border-top: 5px solid var(--green);
+  border-radius: 0 0 12px 12px;
   transition: var(--transition);
+}
+
+.process-card:nth-child(even) {
+  border-top-color: var(--gold);
 }
 
 .process-card:hover {
   background: var(--light-sage);
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
 }
 
 .process-card > span {
@@ -787,9 +824,9 @@ h1 em, h2 em {
   font-size: 12px;
 }
 
-/* =================================
-   13. FAQ
-================================= */
+/* =========================================
+   FAQ
+========================================= */
 
 .faq-section {
   background: var(--light-sage);
@@ -801,8 +838,18 @@ h1 em, h2 em {
 }
 
 .faq-list details {
-  padding: 22px 0;
-  border-bottom: 1px solid rgba(23,63,70,.2);
+  padding: 22px 25px;
+  margin-bottom: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--green);
+  border-radius: 10px;
+  transition: var(--transition);
+}
+
+.faq-list details[open] {
+  border-left-color: var(--gold);
+  box-shadow: var(--shadow);
 }
 
 .faq-list summary {
@@ -832,6 +879,7 @@ h1 em, h2 em {
 
 .faq-list details[open] summary::after {
   content: "−";
+  color: var(--gold);
 }
 
 .faq-list details p {
@@ -841,22 +889,22 @@ h1 em, h2 em {
   font-size: 14px;
 }
 
-/* =================================
-   14. FINAL CTA
-================================= */
+/* =========================================
+   FINAL CTA
+========================================= */
 
 .final-cta {
   text-align: center;
   background:
-    radial-gradient(circle at 85% 20%, rgba(117,185,168,.18), transparent 30%),
-    var(--forest);
+    radial-gradient(circle at 85% 20%, rgba(183,217,107,.15), transparent 30%),
+    linear-gradient(125deg, #593A25, #718B43);
   color: white;
   padding-top: 110px;
   padding-bottom: 110px;
 }
 
 .final-cta .eyebrow {
-  color: var(--gold);
+  color: var(--sage);
 }
 
 .final-cta h2 {
@@ -873,29 +921,30 @@ h1 em, h2 em {
 .final-cta p {
   max-width: 600px;
   margin: 0 auto 30px;
-  color: rgba(255,255,255,.75);
+  color: rgba(255,255,255,.88);
   font-size: 15px;
 }
 
 .final-cta .primary-btn {
-  background: var(--gold);
-  color: var(--forest);
-  border-color: var(--gold);
-}
-
-.final-cta .primary-btn:hover {
   background: var(--sage);
+  color: var(--forest);
   border-color: var(--sage);
 }
 
-/* =================================
-   15. FOOTER
-================================= */
+.final-cta .primary-btn:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
 
 .footer {
-  background: #102F35;
+  background: #3E291B;
   color: white;
   padding: 65px 5% 25px;
+  border-top: 5px solid var(--sage);
 }
 
 .footer-main {
@@ -918,7 +967,7 @@ h1 em, h2 em {
 
 .footer-main p {
   max-width: 300px;
-  color: rgba(255,255,255,.65);
+  color: rgba(255,255,255,.8);
   font-size: 13px;
 }
 
@@ -930,13 +979,13 @@ h1 em, h2 em {
 
 .footer-links a {
   width: fit-content;
-  color: rgba(255,255,255,.7);
+  color: rgba(255,255,255,.85);
   font-size: 12px;
   transition: var(--transition);
 }
 
 .footer-links a:hover {
-  color: var(--gold);
+  color: var(--sage);
   transform: translateX(4px);
 }
 
@@ -944,21 +993,25 @@ h1 em, h2 em {
   max-width: 1180px;
   margin: auto;
   padding-top: 22px;
-  border-top: 1px solid rgba(255,255,255,.15);
+  border-top: 1px solid rgba(255,255,255,.2);
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  color: rgba(255,255,255,.55);
+  color: rgba(255,255,255,.7);
   font-size: 11px;
 }
 
-/* =================================
-   16. OTHER PAGES
-================================= */
+.footer-bottom a:hover {
+  color: var(--sage);
+}
+
+/* =========================================
+   OTHER PAGE COMMON STYLES
+========================================= */
 
 .page-hero {
   padding: 110px 5%;
-  background: var(--light-sage);
+  background: linear-gradient(135deg, #E8D7C3, #F2E5D5);
 }
 
 .page-hero h1 {
@@ -989,9 +1042,9 @@ h1 em, h2 em {
   margin-bottom: 18px;
 }
 
-/* =================================
-   17. CONTACT FORM
-================================= */
+/* =========================================
+   CONTACT FORM
+========================================= */
 
 .contact-form {
   max-width: 700px;
@@ -1006,6 +1059,7 @@ h1 em, h2 em {
   margin-bottom: 7px;
   font-size: 13px;
   font-weight: 600;
+  color: var(--forest);
 }
 
 .form-group input,
@@ -1025,7 +1079,7 @@ h1 em, h2 em {
 .form-group textarea:focus,
 .form-group select:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(117,185,168,.2);
+  box-shadow: 0 0 0 3px rgba(113,139,67,.15);
 }
 
 .form-group textarea {
@@ -1033,9 +1087,9 @@ h1 em, h2 em {
   resize: vertical;
 }
 
-/* =================================
-   18. RESPONSIVE TABLET
-================================= */
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
 @media (max-width: 1050px) {
   .navbar {
@@ -1075,8 +1129,8 @@ h1 em, h2 em {
     left: 0;
     width: 100%;
     padding: 25px 6%;
-    background: var(--cream);
-    border-top: 1px solid var(--border);
+    background: var(--forest);
+    border-top: 1px solid rgba(255,255,255,.15);
     box-shadow: var(--shadow);
     flex-direction: column;
     align-items: flex-start;
@@ -1144,9 +1198,9 @@ h1 em, h2 em {
   }
 }
 
-/* =================================
-   19. RESPONSIVE MOBILE
-================================= */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 600px) {
   section {
@@ -1244,9 +1298,24 @@ h1 em, h2 em {
   }
 }
 
-/* =================================
-   20. ACCESSIBILITY
-================================= */
+/* =========================================
+   SCROLL REVEAL ANIMATION
+========================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1256,4 +1325,51 @@ h1 em, h2 em {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+}
+/* HEADER LOGO VISIBILITY FIX */
+
+.navbar .logo {
+  color: #FFF3D6 !important;
+}
+
+.navbar .logo span,
+.navbar .logo .brand-name {
+  color: #FFF3D6 !important;
+  font-weight: 700;
+}
+
+.navbar .logo img {
+  object-fit: contain;
+}
+
+/* Footer logo remains coordinated */
+.footer .logo span {
+  color: #B7D96B;
+}
+/* HEADER LOGO DESIGN FIX */
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFF3D6 !important;
+}
+
+.navbar .logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+.navbar .logo span {
+    color: #FFF3D6 !important;
+    font-family: var(--heading);
+    font-weight: 700;
 }
